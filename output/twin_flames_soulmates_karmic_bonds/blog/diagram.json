@@ -1,0 +1,16 @@
+{
+ "type": "triad",
+ "section": {"hi": "तीसरा प्रकार: कर्म-बंधन", "en": "The Third Kind: Karmic Bonds"},
+ "title": {"hi": "संबंधों के तीन प्रकार", "en": "Three Kinds of Relationships"},
+ "items": [
+  {"label": {"hi": "ट्विन फ्लेम", "en": "Twin Flame"},
+   "note": {"hi": "एक ही आत्मा, दो शरीरों में", "en": "one soul born in two bodies"},
+   "sub": {"hi": "दिव्य दंपति, जैसे राधा-कृष्ण", "en": "the divine couple, as with Radha and Krishna"}},
+  {"label": {"hi": "आत्मीय साथी", "en": "Soulmates"},
+   "note": {"hi": "दो अलग जीव, प्रेम से मिलते हैं", "en": "two separate beings who meet out of love"},
+   "sub": {"hi": "शुभ कार्य के लिए", "en": "for good work"}},
+  {"label": {"hi": "कर्म-बंधन", "en": "Karmic Bond"},
+   "note": {"hi": "पुराने कर्मों का बंधन छुड़ाने आते हैं", "en": "come to release past karma"},
+   "sub": {"hi": "निन्यानवे प्रतिशत लोग", "en": "ninety-nine percent of people"}}
+ ]
+}
