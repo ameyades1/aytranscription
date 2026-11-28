@@ -1,27 +1,68 @@
 {
  "type": "compare",
- "section": {"hi": "\"हम तो ऐसे ही हैं\": दुर्मेधा की पहचान", "en": "\"This Is Just How We Are\": The Mark of a Closed Mind"},
- "title": {"hi": "मेधा और दुर्मेधा", "en": "Medha and Durmedha"},
- "vs": true,
+ "section": {
+  "hi": "\"हम तो ऐसे ही हैं\": दुर्मेधा की पहचान",
+  "en": "\"This Is Just How We Are\": The Mark of a Closed Mind"
+ },
+ "title": {
+  "hi": "मेधा और दुर्मेधा",
+  "en": "Medha and Durmedha"
+ },
  "columns": [
   {
-   "label": {"hi": "मेधा", "en": "Medha"},
-   "note": {"hi": "गहरी, शास्त्र-सम्मत बुद्धि", "en": "a deep intellect grounded in the scriptures"},
+   "label": {
+    "hi": "मेधा",
+    "en": "Medha"
+   },
+   "note": {
+    "hi": "गहरी, शास्त्र-सम्मत बुद्धि",
+    "en": "a deep intellect grounded in the scriptures"
+   },
    "items": [
-    {"hi": "सोचता है", "en": "thinks things through"},
-    {"hi": "सारे शास्त्र भीतर बैठे हैं", "en": "the scriptures have settled within"},
-    {"hi": "उसमें तेज आ चुका है", "en": "tej has awakened in them"},
-    {"hi": "जानता है कि भाग्य फिर से लिखा जा सकता है", "en": "knows destiny can be written again"}
+    {
+     "hi": "सोचता है",
+     "en": "thinks things through"
+    },
+    {
+     "hi": "सारे शास्त्र भीतर बैठे हैं",
+     "en": "the scriptures have settled within"
+    },
+    {
+     "hi": "उसमें तेज आ चुका है",
+     "en": "tej has awakened in them"
+    },
+    {
+     "hi": "जानता है कि भाग्य फिर से लिखा जा सकता है",
+     "en": "knows destiny can be written again"
+    }
    ]
   },
   {
-   "label": {"hi": "दुर्मेधा", "en": "Durmedha"},
-   "note": {"hi": "जड़ और बंद बुद्धि", "en": "a dull, closed intellect"},
+   "label": {
+    "hi": "दुर्मेधा",
+    "en": "Durmedha"
+   },
+   "note": {
+    "hi": "जड़ और बंद बुद्धि",
+    "en": "a dull, closed intellect"
+   },
    "items": [
-    {"hi": "\"हम तो ऐसे ही हैं\"", "en": "\"This is just how we are\""},
-    {"hi": "परमेश्वर से, गुरु से दूर", "en": "far from God and the Guru"},
-    {"hi": "गणपति निकट नहीं होते", "en": "Ganapati does not come near"},
-    {"hi": "कठोरता से विघ्न आते हैं", "en": "obstacles arise from rigidity"}
+    {
+     "hi": "\"हम तो ऐसे ही हैं\"",
+     "en": "\"This is just how we are\""
+    },
+    {
+     "hi": "परमेश्वर से, गुरु से दूर",
+     "en": "far from God and the Guru"
+    },
+    {
+     "hi": "गणपति निकट नहीं होते",
+     "en": "Ganapati does not come near"
+    },
+    {
+     "hi": "कठोरता से विघ्न आते हैं",
+     "en": "obstacles arise from rigidity"
+    }
    ]
   }
  ]

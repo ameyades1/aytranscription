@@ -12,12 +12,12 @@ Both have the same structure, so one stylesheet fits both.
 Usage: python3 tools/diagram.py <talk> [hi|en]   prints the Markdown (to check a spec)
 
 The spec; every text is {"hi": ..., "en": ...}, taken from the blog itself (never anything the
-talk does not say); "note", "sub", "footer" and "vs" are optional; there is no caption:
+talk does not say); "note", "sub", and "footer" are optional; there is no caption:
   {"type": "combine" | "compare" | "triad" | "steps",
    "section": {hi, en}   the ORIGINAL blog's ## heading the diagram goes after (as in images.txt),
    "title": {hi, en}, "footer": {hi, en}   (one closing line; only when it adds what the boxes do not say),
    combine: "parts": [{"label", "note"}, {"label", "note"}], "result": {"label", "note"}
-   compare: "columns": [{"label", "note", "items": [...]}, {...}], "vs": true (an "or" between them)
+   compare: "columns": [{"label", "note", "items": [...]}, {...}]
    triad:   "items": [{"label", "note", "sub", "color": "white|red|black"}, x3]
    steps:   "items": [{"label", "note"}, ...]   (2 to 5, in order; drawn with arrows between)}
 
@@ -66,8 +66,6 @@ def tree(spec, lang):
         kids.append(('group', 'ay-result', box(spec['result'])))
     elif k == 'compare':
         cols = [('column', 'ay-box' + (' ay-alt' if i else ''), box(c)) for i, c in enumerate(spec['columns'])]
-        if spec.get('vs'):
-            cols.insert(1, ('column', 'ay-vs', [('p', '', ('या' if lang == 'hi' else 'or', False))]))
         kids.append(('columns', '', cols))
     elif k == 'triad':
         kids.append(('columns', '', [('column', f'ay-box c-{n["color"]}' if n.get('color') else 'ay-box', box(n))

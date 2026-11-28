@@ -1,6 +1,5 @@
 {
  "type": "compare",
- "vs": true,
  "section": {
   "hi": "पाप और पुण्य की सीधी परिभाषा",
   "en": "A Simple Definition of Sin and Virtue"
@@ -11,17 +10,35 @@
  },
  "columns": [
   {
-   "label": {"hi": "पाप", "en": "Sin"},
-   "note": {"hi": "रजस को तमोगुण का सहारा", "en": "rajas draws its support from tamas"},
+   "label": {
+    "hi": "पाप",
+    "en": "Sin"
+   },
+   "note": {
+    "hi": "रजस को तमोगुण का सहारा",
+    "en": "rajas draws its support from tamas"
+   },
    "items": [
-    {"hi": "बल से किसी को मारना या लूटना", "en": "strength used to beat people or rob them"}
+    {
+     "hi": "बल से किसी को मारना या लूटना",
+     "en": "strength used to beat people or rob them"
+    }
    ]
   },
   {
-   "label": {"hi": "पुण्य", "en": "Virtue"},
-   "note": {"hi": "रजोगुण सत्व से समर्थित", "en": "rajas backed by sattva"},
+   "label": {
+    "hi": "पुण्य",
+    "en": "Virtue"
+   },
+   "note": {
+    "hi": "रजोगुण सत्व से समर्थित",
+    "en": "rajas backed by sattva"
+   },
    "items": [
-    {"hi": "वही बल सरस्वती, यानी ज्ञान, से जुड़े", "en": "the same strength joined with Saraswati, knowledge"}
+    {
+     "hi": "वही बल सरस्वती, यानी ज्ञान, से जुड़े",
+     "en": "the same strength joined with Saraswati, knowledge"
+    }
    ]
   }
  ],

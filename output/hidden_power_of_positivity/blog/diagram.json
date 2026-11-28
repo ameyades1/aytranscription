@@ -1,27 +1,65 @@
 {
  "type": "compare",
- "section": {"hi": "क्या \"भद्र\" का अर्थ \"मीठा\" है?", "en": "Does \"Bhadra\" Mean \"Pleasant\"?"},
- "title": {"hi": "प्रेय और श्रेय: क्या भद्र है?", "en": "Preya and Shreya: What Is Bhadra?"},
+ "section": {
+  "hi": "क्या \"भद्र\" का अर्थ \"मीठा\" है?",
+  "en": "Does \"Bhadra\" Mean \"Pleasant\"?"
+ },
+ "title": {
+  "hi": "प्रेय और श्रेय: क्या भद्र है?",
+  "en": "Preya and Shreya: What Is Bhadra?"
+ },
  "columns": [
   {
-   "label": {"hi": "प्रेय", "en": "Preya"},
-   "note": {"hi": "जो प्रिय लगे", "en": "what is pleasing"},
+   "label": {
+    "hi": "प्रेय",
+    "en": "Preya"
+   },
+   "note": {
+    "hi": "जो प्रिय लगे",
+    "en": "what is pleasing"
+   },
    "items": [
-    {"hi": "गंदा गाना", "en": "a vulgar song"},
-    {"hi": "खराब नाटक", "en": "a cheap play"},
-    {"hi": "फ़िल्मी गाना", "en": "a film number"}
+    {
+     "hi": "गंदा गाना",
+     "en": "a vulgar song"
+    },
+    {
+     "hi": "खराब नाटक",
+     "en": "a cheap play"
+    },
+    {
+     "hi": "फ़िल्मी गाना",
+     "en": "a film number"
+    }
    ]
   },
   {
-   "label": {"hi": "श्रेय", "en": "Shreya"},
-   "note": {"hi": "जो कल्याणकारी हो", "en": "what is truly good for you"},
+   "label": {
+    "hi": "श्रेय",
+    "en": "Shreya"
+   },
+   "note": {
+    "hi": "जो कल्याणकारी हो",
+    "en": "what is truly good for you"
+   },
    "items": [
-    {"hi": "गुरु की वाणी, कड़वी दवा जैसी", "en": "the Guru's words, like bitter medicine"},
-    {"hi": "राजा का नियम, चेतावनी का संकेत", "en": "a king's law, a warning sign"},
-    {"hi": "शिक्षिका का डाँटना, माँ का चिल्लाना", "en": "a teacher's scolding, a mother shouting"}
+    {
+     "hi": "गुरु की वाणी, कड़वी दवा जैसी",
+     "en": "the Guru's words, like bitter medicine"
+    },
+    {
+     "hi": "राजा का नियम, चेतावनी का संकेत",
+     "en": "a king's law, a warning sign"
+    },
+    {
+     "hi": "शिक्षिका का डाँटना, माँ का चिल्लाना",
+     "en": "a teacher's scolding, a mother shouting"
+    }
    ]
   }
  ],
- "vs": true,
- "footer": {"hi": "जो केवल प्रिय है, वह भद्र नहीं।", "en": "Whatever merely pleases is not bhadra."}
+ "footer": {
+  "hi": "जो केवल प्रिय है, वह भद्र नहीं।",
+  "en": "Whatever merely pleases is not bhadra."
+ }
 }
