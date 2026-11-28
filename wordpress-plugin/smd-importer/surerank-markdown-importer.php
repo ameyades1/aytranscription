@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Markdown Blog Importer
  * Description: Import Markdown blog posts with front matter, formatting, images, taxonomy and SEO metadata (written to SureRank, Yoast SEO, Rank Math or All in One SEO, whichever is active), one language or two at a time, linked as translations with Polylang. Creates posts as Pending Review; never publishes.
- * Version: 3.2.0
+ * Version: 3.3.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Site Admin
@@ -22,7 +22,7 @@ class SMD_Markdown_Importer {
     const META_IMAGE_HASH = '_smd_image_hash';
     const MAX_IMAGE_BYTES = 10485760; // 10 MB per image
     const MAX_ZIP_BYTES = 52428800; // 50 MB per zip
-    const MAX_ZIP_ENTRIES = 100;
+    const MAX_ZIP_ENTRIES = 300;
 
     private $temp_files = [];
     private $link_lang = '';      // the language links are resolved for while a document is converted
@@ -103,26 +103,28 @@ class SMD_Markdown_Importer {
      */
     public function handle_upload() {
         if (!current_user_can('edit_posts')) wp_die('You do not have permission to import posts.');
+        // a too-large upload arrives without the form fields (and its nonce), so say why before checking the nonce
+        $err = $_FILES['smd_markdown_file']['error'] ?? UPLOAD_ERR_NO_FILE;
+        if (in_array($err, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || (empty($_FILES) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0))
+            $this->redirect('error', 'The file is larger than this server accepts (PHP upload_max_filesize ' . ini_get('upload_max_filesize') . ', post_max_size ' . ini_get('post_max_size') . '). Ask the host to raise both, or upload smaller zips.');
         check_admin_referer('smd_import_markdown');
         if (empty($_FILES['smd_markdown_file']['tmp_name']) || !is_uploaded_file($_FILES['smd_markdown_file']['tmp_name'])) $this->redirect('error', 'Please select a Markdown file.');
         $filename = sanitize_file_name($_FILES['smd_markdown_file']['name']);
         $size = (int) ($_FILES['smd_markdown_file']['size'] ?? 0);
-        $zip_images = [];
         if (preg_match('/\.zip$/i', $filename)) {
             if ($size > self::MAX_ZIP_BYTES) $this->redirect('error', 'The zip exceeds the 50 MB limit.');
             register_shutdown_function([$this, 'remove_temp_files']);
-            $zip = $this->read_zip($_FILES['smd_markdown_file']['tmp_name']);
-            if (is_wp_error($zip)) $this->redirect('error', $zip->get_error_message());
-            $raws = $zip['markdown']; $zip_images = $zip['images'];
+            $groups = $this->read_zip($_FILES['smd_markdown_file']['tmp_name']);
+            if (is_wp_error($groups)) $this->redirect('error', $groups->get_error_message());
         } else {
             if ($size > 2 * 1024 * 1024) $this->redirect('error', 'File exceeds the 2 MB limit.');
             if (!preg_match('/\.(md|markdown)$/i', $filename)) $this->redirect('error', 'Only .md, .markdown or .zip files are accepted.');
-            $raws = [$filename => file_get_contents($_FILES['smd_markdown_file']['tmp_name'])];
+            $groups = ['' => ['markdown' => [$filename => file_get_contents($_FILES['smd_markdown_file']['tmp_name'])], 'images' => []]];
         }
         $files = $this->uploaded_images();
         if (is_wp_error($files)) $this->redirect('error', $files->get_error_message());
-        $files = array_merge($zip_images, $files); // an image picked in the Images field wins over the zip's copy
-        $result = $this->run_import($raws, $files, !empty($_POST['smd_allow_update']), absint($_POST['smd_translation_of'] ?? 0));
+        // an image picked in the Images field wins over the zip's copy (single-talk uploads only)
+        $result = $this->import_groups($groups, $files, !empty($_POST['smd_allow_update']), absint($_POST['smd_translation_of'] ?? 0));
         $this->redirect($result['ok'] ? 'success' : 'error', $result['message'], $result['ids']);
     }
 
@@ -170,18 +172,16 @@ class SMD_Markdown_Importer {
         $path = $args[0];
         if (!is_readable($path)) WP_CLI::error("Cannot read $path.");
         if (!current_user_can('edit_posts') || !current_user_can('upload_files')) WP_CLI::error('Run this as a user who can edit posts and upload files, for example with --user=admin.');
-        $images = [];
         if (preg_match('/\.zip$/i', $path)) {
             register_shutdown_function([$this, 'remove_temp_files']);
-            $zip = $this->read_zip($path);
-            if (is_wp_error($zip)) WP_CLI::error($zip->get_error_message());
-            $raws = $zip['markdown']; $images = $zip['images'];
+            $groups = $this->read_zip($path);
+            if (is_wp_error($groups)) WP_CLI::error($groups->get_error_message());
         } elseif (preg_match('/\.(md|markdown)$/i', $path)) {
-            $raws = [wp_basename($path) => file_get_contents($path)];
+            $groups = ['' => ['markdown' => [wp_basename($path) => file_get_contents($path)], 'images' => []]];
         } else {
             WP_CLI::error('Only .md, .markdown or .zip files are accepted.');
         }
-        $result = $this->run_import($raws, $images, !empty($assoc['update']), absint($assoc['translation-of'] ?? 0));
+        $result = $this->import_groups($groups, [], !empty($assoc['update']), absint($assoc['translation-of'] ?? 0));
         if (!$result['ok']) WP_CLI::error($result['message']);
         WP_CLI::success($result['message']);
         foreach ($result['ids'] as $id) WP_CLI::line($id . ' ' . ($this->post_language($id) ?: '-') . ' ' . get_post_field('post_name', $id));
@@ -784,7 +784,7 @@ class SMD_Markdown_Importer {
         $zip = new ZipArchive();
         if ($zip->open($path) !== true) return new WP_Error('smd_zip', 'The zip file could not be opened.');
         if ($zip->numFiles > self::MAX_ZIP_ENTRIES) { $zip->close(); return new WP_Error('smd_zip', 'The zip holds more than ' . self::MAX_ZIP_ENTRIES . ' files.'); }
-        $markdown = []; $images = [];
+        $markdown = []; $images = []; $folders = [];
         for ($i = 0; $i < $zip->numFiles; $i++) {
             $stat = $zip->statIndex($i);
             $entry = str_replace('\\', '/', $stat['name']);
@@ -793,10 +793,12 @@ class SMD_Markdown_Importer {
             if (preg_match('/\.(md|markdown)$/i', $base)) {
                 if ($stat['size'] > 2 * 1024 * 1024) { $zip->close(); return new WP_Error('smd_zip', "$base exceeds the 2 MB limit."); }
                 $markdown[] = $i;
+                $folders[strpos($entry, '/') !== false ? strstr($entry, '/', true) : ''] = true;
             } elseif (preg_match('/\.(jpe?g|png|webp|gif)$/i', $base)) {
                 $name = sanitize_file_name($base);
                 if ($stat['size'] > self::MAX_IMAGE_BYTES) { $zip->close(); return new WP_Error('smd_image', "The image $name exceeds the 10 MB limit."); }
                 $key = $this->image_key($name);
+                if (count($folders) > 1 || $this->zip_is_multi($zip)) $key = (strpos($entry, '/') !== false ? strstr($entry, '/', true) : '') . '/' . $key;
                 if (isset($images[$key])) { $zip->close(); return new WP_Error('smd_zip', "The zip holds more than one image named $name."); }
                 $tmp = wp_tempnam($name);
                 $this->temp_files[] = $tmp;
@@ -806,11 +808,65 @@ class SMD_Markdown_Importer {
                 $images[$key] = ['name' => $name, 'type' => $type['type'], 'tmp_name' => $tmp, 'error' => 0, 'size' => (int) $stat['size']];
             }
         }
-        if (!$markdown || count($markdown) > self::MAX_DOCUMENTS) { $zip->close(); return new WP_Error('smd_zip', $markdown ? 'The zip holds more than ' . self::MAX_DOCUMENTS . ' Markdown files; it may hold one per language.' : 'The zip holds no .md or .markdown file.'); }
-        $raws = [];
-        foreach ($markdown as $i) $raws[wp_basename(str_replace('\\', '/', $zip->getNameIndex($i)))] = $zip->getFromIndex($i);
+        if (!$markdown) { $zip->close(); return new WP_Error('smd_zip', 'The zip holds no .md or .markdown file.'); }
+        $multi = $this->zip_is_multi($zip);
+        $groups = [];
+        foreach ($markdown as $i) {
+            $entry = str_replace('\\', '/', $zip->getNameIndex($i));
+            $folder = $multi ? strstr($entry, '/', true) : '';
+            if ($multi && $folder === false) { $zip->close(); return new WP_Error('smd_zip', 'In a zip with several talks, each talk\'s Markdown files must sit in its own folder; ' . wp_basename($entry) . ' is not in one.'); }
+            $groups[$folder]['markdown'][wp_basename($entry)] = $zip->getFromIndex($i);
+        }
         $zip->close();
-        return ['markdown' => $raws, 'images' => $images];
+        ksort($groups, SORT_NATURAL);
+        foreach ($groups as $folder => &$g) {
+            if (count($g['markdown']) > self::MAX_DOCUMENTS) return new WP_Error('smd_zip', ($folder !== '' ? "The folder $folder" : 'The zip') . ' holds more than ' . self::MAX_DOCUMENTS . ' Markdown files; it may hold one per language.');
+            $g['images'] = [];
+            foreach ($images as $key => $img) {
+                if (!$multi) $g['images'][$key] = $img;
+                elseif (strpos($key, $folder . '/') === 0) $g['images'][substr($key, strlen($folder) + 1)] = $img;
+            }
+        }
+        unset($g);
+        return $groups;
+    }
+
+    /**
+     * A zip with several talks: its Markdown files sit in more than one top-level folder (for example
+     * 01_<talk>/en.md, 01_<talk>/hi.md, 02_<talk>/en.md ...). Each folder is then imported on its own, with only
+     * the images in that folder, so every talk can have its own hero.jpg.
+     */
+    private function zip_is_multi($zip) {
+        $folders = [];
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $entry = str_replace('\\', '/', $zip->getNameIndex($i));
+            if (preg_match('/\.(md|markdown)$/i', $entry) && !preg_match('#(^|/)__MACOSX/#', $entry)) $folders[strpos($entry, '/') !== false ? strstr($entry, '/', true) : ''] = true;
+        }
+        return count($folders) > 1;
+    }
+
+    /**
+     * Imports each group of a zip (one talk each) and joins the results; a talk that fails does not stop the
+     * others. Returns ['ok' => all imported, 'message' => one line per talk, 'ids' => all saved post IDs].
+     */
+    private function import_groups($groups, $extra_files, $allow_update, $translation_of) {
+        if (count($groups) === 1) {
+            $g = reset($groups);
+            return $this->run_import($g['markdown'], array_merge($g['images'], $extra_files), $allow_update, $translation_of);
+        }
+        if (function_exists('set_time_limit')) @set_time_limit(0); // several talks with images take a while
+        wp_raise_memory_limit('admin');
+        $lines = []; $ids = []; $failed = 0;
+        foreach ($groups as $folder => $g) {
+            $r = $this->run_import($g['markdown'], $g['images'], $allow_update, 0);
+            // short lines: wp-admin passes the message in the URL; a failure keeps its full reason
+            $lines[] = $r['ok'] ? $folder . ': ' . implode(', ', array_map(function ($id) { return '#' . $id . ' ' . get_the_title($id); }, $r['ids']))
+                                : 'FAILED ' . $folder . ': ' . $r['message'];
+            $ids = array_merge($ids, $r['ids']);
+            if (!$r['ok']) $failed++;
+        }
+        $head = count($groups) . ' talks: ' . (count($groups) - $failed) . ' imported' . ($failed ? ", $failed failed" : '') . '. ';
+        return ['ok' => !$failed, 'message' => $head . implode(' | ', $lines), 'ids' => $ids];
     }
 
     /** Deletes the zip's temporary image files that the Media Library did not take over. */

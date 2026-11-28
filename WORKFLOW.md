@@ -191,11 +191,18 @@ Uses the local WordPress in `~/wordpress` (outside this repo), set up bilingual 
 Nothing is committed and nothing goes to the live site.
 
 For the live site, `tools/make_post_zip.py <talk> [dir] [--lang both|en|hi]` builds an upload zip
-for the **smd-importer** plugin in `wordpress-plugin/smd-importer/` (3.2.0): by default `en.md` and
+for the **smd-importer** plugin in `wordpress-plugin/smd-importer/` (3.3.0): by default `en.md` and
 `hi.md` with the shared images, which one upload imports as two posts linked as translations
 (Polylang). The plugin is SEO-plugin neutral (SureRank, Yoast, Rank Math, AIOSEO), draws the
 हिन्दी / English switch in each translated post, and has a `wp smd import` command. See its
-`README.txt`. Build the plugin zip with `wordpress-plugin/build_zip.sh`. `wordpress-plugin/fpj-seo-sync/` syncs SEO data onto existing
+`README.txt`. Build the plugin zip with `wordpress-plugin/build_zip.sh`.
+
+**Per-wave upload (live site, wp-admin only):** `python3 tools/make_wave_zips.py [--waves A-B] [dir]`
+builds one zip per publishing wave (`wave-NN.zip`, one folder per talk, plus `wave-NN.txt` listing
+the folders and slugs) in `wave_zips/` in your Windows Downloads folder; talks failing
+`verify_seo_fix.py` are left out and listed. Plugin 3.3.0+ imports every talk in it from one upload
+(Tools > Markdown Blog Importer), each with its own images; a failing talk does not stop the others.
+The host's PHP `upload_max_filesize` and `post_max_size` must allow about 4 MB. `wordpress-plugin/fpj-seo-sync/` syncs SEO data onto existing
 posts, using `ay_existing_blogs_seo/fpj_to_ay.json`.
 
 ### 11. Publish

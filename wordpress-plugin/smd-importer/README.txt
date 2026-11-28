@@ -1,9 +1,9 @@
-MARKDOWN BLOG IMPORTER — VERSION 3.1.0
+MARKDOWN BLOG IMPORTER — VERSION 3.3.0
 
 WHAT IT DOES
 - Adds Tools > Markdown Blog Importer in WordPress admin.
-- Accepts one .md/.markdown file (maximum 2 MB), or one .zip (maximum 50 MB) holding the .md and its images. A zip may hold two .md files, one per language, to import an English and a Hindi post together and link them as translations (see LANGUAGES).
-- Converts Markdown into standard WordPress blocks (see BLOCKS below), so the post looks right in any theme and opens in the block editor as ordinary, editable blocks. The plugin adds no CSS of its own.
+- Accepts one .md/.markdown file (maximum 2 MB), or one .zip (maximum 50 MB) holding the .md and its images. A zip may hold two .md files, one per language, to import an English and a Hindi post together and link them as translations (see LANGUAGES), or several talks, one folder each (see SEVERAL TALKS IN ONE ZIP).
+- Converts Markdown into standard WordPress blocks (see BLOCKS below), so the post looks right in any theme and opens in the block editor as ordinary, editable blocks. The plugin adds no CSS of its own, except for text diagrams (see TEXT DIAGRAMS).
 - Creates the WordPress post as PENDING REVIEW (never publishes automatically). An editor reviews it and publishes it.
 - Supports title, slug, excerpt, categories, tags, SEO title, meta description, canonical URL and robots directive in front matter.
 - Creates missing categories and tags.
@@ -184,6 +184,7 @@ Every element becomes a standard WordPress core block, in the markup the block e
 - ![alt](file "caption") -> Image (centred, with caption)
 - YouTube line -> Embed, or Image linking to the video when it cannot be embedded
 - ::: box -> Group
+- ::: columns -> Columns; ::: column <classes> -> Column with those classes; ::: ay-<name> -> Group with those classes (text diagrams)
 - Also read line -> Group holding Columns: a Column with a linked Image thumbnail and a Column with a Paragraph
 Before saving, the importer checks that the content parses back into exactly the same blocks; if not, nothing is saved.
 
@@ -192,7 +193,18 @@ ZIP UPLOAD
 - Images are matched by file name as above, so two images with the same file name in different folders are rejected.
 - Other files, hidden files and macOS __MACOSX entries are ignored. At most 100 files, 2 MB for the .md and 10 MB per image.
 - An image also picked in the Images field replaces the zip's copy of it.
-- The server's PHP upload_max_filesize and post_max_size must allow the zip's size.
+- The server's PHP upload_max_filesize and post_max_size must allow the zip's size. A larger upload is refused with a message naming both limits.
+
+SEVERAL TALKS IN ONE ZIP
+- A zip whose Markdown files sit in more than one top-level folder imports each folder as one talk: 001_<talk>/en.md, 001_<talk>/hi.md, 001_<talk>/assets/..., 002_<talk>/en.md ... (tools/make_wave_zips.py builds one such zip per publishing wave).
+- Each folder is imported on its own, with only the images inside that folder, so every talk can have its own hero.jpg. Folders are imported in name order.
+- A talk that fails (for example, its slug already exists and update is not ticked) is reported as FAILED with its reason; the other talks are still imported. Tick update and upload the same zip again to retry; talks already imported are then updated, not duplicated.
+- The result lists every talk with its post IDs, and Edit / Preview links for every saved post. The Images field and "Translation of" apply to single-talk uploads only.
+- At most 300 files per zip.
+
+TEXT DIAGRAMS
+- A diagram is written as ::: fences (tools/diagram.py) and becomes native Group, Columns, Column, Paragraph and List blocks with ay-* classes, editable in the block editor.
+- On posts that contain one, the plugin prints the .ay-diagram styles (diagram_css()); keep them the same as tools/template/blog.css in the repo.
 
 HINDI AND OTHER LANGUAGES
 - The .md file must be UTF-8. Titles, headings, body, tags, categories, alt text and captions can be in Hindi (Devanagari) or any other script.
