@@ -1,0 +1,28 @@
+{
+ "type": "compare",
+ "section": {"hi": "दो नलियाँ, दो रचनाएँ", "en": "Two Pipes, Two Designs"},
+ "title": {"hi": "मनुष्य और मांसाहारी प्राणी की पाचन रचना", "en": "The Digestive Design of Humans and Carnivores"},
+ "columns": [
+  {
+   "label": {"hi": "मनुष्य", "en": "Human being"},
+   "note": {"hi": "सोखने के लिए बनी रचना", "en": "built for absorption"},
+   "items": [
+    {"hi": "पाचन तंत्र बहुत लंबा", "en": "a very long digestive tract"},
+    {"hi": "लहरदार नली, चिलमची के नीचे जैसी", "en": "a ridged pipe, like the one under a wash basin"},
+    {"hi": "भोजन से सत्व और रस लेना", "en": "draws nourishment and essence from food"},
+    {"hi": "जो डाला जाता है, वह अटकता भी है", "en": "whatever goes in also tends to get stuck"}
+   ]
+  },
+  {
+   "label": {"hi": "मांसाहारी प्राणी", "en": "Carnivore"},
+   "note": {"hi": "तुरंत निकाल देने के लिए बनी रचना", "en": "built to expel quickly"},
+   "items": [
+    {"hi": "पाचन तंत्र एकदम छोटा", "en": "a strikingly short digestive tract"},
+    {"hi": "चिकनी नली, बगीचे की नली जैसी", "en": "a smooth pipe, like a garden hose"},
+    {"hi": "जितना चाहिए उतना रह जाता है", "en": "the body keeps what it needs"},
+    {"hi": "कुछ अटकता नहीं, सीधा निकल जाता है", "en": "nothing catches, everything moves straight out"}
+   ]
+  }
+ ],
+ "footer": {"hi": "इसीलिए सिंह हिरण खाकर बीमार नहीं होता, पर मनुष्य को मांस से रोग होता है।", "en": "That is why a lion stays healthy after eating deer, while meat makes human beings ill."}
+}
