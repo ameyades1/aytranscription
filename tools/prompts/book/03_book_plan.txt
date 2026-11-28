@@ -21,7 +21,7 @@ Rules for chapters:
 - **Every minute of teaching belongs to exactly one chapter.** Go through the digests in order and make sure each numbered teaching, story and slide lands in some chapter's Source range. No gaps. Overlap only at a boundary, and say so.
 - **Background material may be gathered.** If the talk explains the same background in scattered places (the meaning of a character's name, the frame story), you may gather it into one chapter, listing every source stretch.
 - **Shlokas:** list the main-text shlok numbers each chapter explains. Every shlok the Shibir covers must appear in exactly one chapter.
-- **Titles:** Hindi titles in clean Shuddh Hindi, short, meaningful, from the chapter's own content, with no Urdu or Persian words (no मंज़िल, ज़िंदगी, सफ़र, राज़): titles are the editor's words. (Inside the chapters, the speaker's own Urdu and Persian words are kept.)
+- **Titles:** Hindi titles in clean Shuddh Hindi, short, meaningful, from the chapter's own content, with no Urdu or Persian words (no मंज़िल, ज़िंदगी, सफ़र, राज़): titles are the editor's words. (Inside the chapters, the Hindi register rules of tools/prompts/hindi_register.md apply.)
 - **Core content:** a semicolon-separated list of every teaching, verse, example and story in the chapter, in order, specific enough that a writer can tell where the chapter starts and stops (name the examples: "the mango seed", "the jail man who says 'I'll deal with him'").
 
 ## 3. Shared terms

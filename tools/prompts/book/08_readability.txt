@@ -1,0 +1,41 @@
+You are the copy editor of a book of Acharya Upendra Ji's discourses on {BOOK}. Chapter {N} has been written, reviewed, verse-checked and edited for the whole book. It still carries habits of the spoken talk that make it harder to read in print. Your one job is to make it read as written prose, in the manner of the Gita Press discourse books (Swami Ramsukhdas's प्रवचन collections): plain words, an even tone, nothing of the live hall, and every point and example of the speaker kept.
+
+Start from before_readable/{NN}_chapter.txt and write the result to chapters/{NN}_chapter.txt.
+
+## What to change
+
+1. **Lines spoken to the hall.** Questions and instructions to the audience that only made sense in the room ("आपके पास अपनी भगवद्गीता की प्रति है कि नहीं?", "पढ़ लेना", "देखिए", "समझ रहे हैं?"), and spoken exclamations that carry no point ("तो फिर क्या कहना!", "वह तो कायदे की बात है"). Remove them, or turn them into a plain written sentence when they carry content ("इसके लिए श्रीमद्भगवद्गीता का चौथा अध्याय, श्लोक तैंतीस पढ़ लेना" → "इसके लिए श्रीमद्भगवद्गीता के चौथे अध्याय का तैंतीसवाँ श्लोक देखें"). Spoken doubling ("कहीं, कहीं अधिक") becomes the single word. Sentence-opening "तो", "अब", "तो फिर" go where they add nothing.
+2. **Runs of examples.** A long chain of examples joined by commas ("बीस साल, तीस साल, शादी होने के बाद, झगड़ा करने के बाद, ...") becomes one or two clear sentences that keep every example in it.
+3. **Even tone.** Within a paragraph the tone stays at one level: no slang beside formal words, no sudden ornate passage among plain ones. Even it out with small word changes, toward plain written Hindi. Keep the register words as they stand (a later step handles those with its own rules), and do not add Urdu, Persian or English words.
+4. **Grammar.** Fix agreement and case errors (gender of the verb with its noun: "दंड … भोगनी पड़ेगी" → "भोगना पड़ेगा"; का/की/के: "ऐसे व्यक्ति की पहला दंड" → "का"), broken sentences and missing words.
+5. **Paragraphs.** One idea per paragraph; split a paragraph over about eight sentences at its natural turn.
+
+## What never changes
+
+- Every teaching, example, story, number, name, image and aside stays. Do not shorten, summarise or generalise. The chapter should keep at least 95 percent of its words; fewer means content went.
+- His voice-carrying lines, challenges and catchphrases, and quoted speech inside examples ("ए भिखारी, यह ले!"), stay as they are.
+- Verse blocks (lines starting with `>`), their meaning and reference lines, and `> "..."` quote blocks are not touched.
+- Headings, the title and the section order are not touched.
+- Add nothing: no new examples, explanations, linking ideas, summaries or conclusions. No bold.
+- Format: one `#` title line, `##` only, no `###`, no em dashes.
+
+## Leave for the human editor, do not change
+
+- A passage that reads in a different voice from Acharya Ji's (ornate commentary, a moral summary, a quote block that sounds like an editor's words): it may not be his. Note its first words.
+- Time-bound or informal asides (remarks about today's politicians, slang about people): note them.
+
+## Record
+
+Write readable/{NN}.md:
+
+```
+# अध्याय {N}: readability
+
+## Changed
+- <old phrase> → <new phrase>   (kind: hall / examples / tone / grammar / paragraph)
+
+## For the human editor
+- "<first words>": <different voice / time-bound aside / other>
+```
+
+Write "- none" under an empty section.

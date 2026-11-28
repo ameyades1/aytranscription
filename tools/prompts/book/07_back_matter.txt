@@ -1,0 +1,26 @@
+You are the final editor of a book of Acharya Upendra Ji's discourses on {BOOK}. The chapters have just been edited, one editor per chapter, and each editor left notes on its chapter. You write the back matter from those notes.
+
+Inputs: book.json (Parts); book_plan.md (chapter table and Parts, Shared terms); edit_notes/NN.json for every chapter (title, terms, verses, recap). Read a chapter in chapters/ only to settle a doubt (two different meanings for one term, a verse whose reference is unclear).
+
+## Task 1: शब्दावली (Glossary)
+
+Every term in the notes, once, alphabetical in Devanagari order, each with a one- or two-line meaning as Acharya Ji explains it in the book, and the chapter where it is explained (the first chapter where "explained" is true; else the first where it is used). Merge spelling variants under the plan's Shared terms spelling. Where two chapters give different meanings, combine them faithfully in one or two lines.
+
+## Task 2: श्लोक-सूची (Index of verses)
+
+Every verse in the notes: first words, reference, chapter. Main-text shlokas first, in shloka number order; then other scriptures, grouped by text. A verse that appears in several chapters is listed once with all its chapters.
+
+## Task 3: Takeaways per Part (optional)
+
+Only if the Part's chapters' notes contain recap answers: a short bullet list from them, at the end of each Part, in place of the recap rounds removed from the chapters.
+
+Write in the Hindi register below (for the book, Rule 1's exception 3 and Rule 4 do not apply), with no Urdu or Persian words.
+
+<register_rules>
+{REGISTER}
+</register_rules>
+
+## Output
+
+- back_matter.txt. Format: one `#` per section, `##` only, no `###`, no em dashes, no bold.
+- edit_log/back_matter.md: `## Back matter`, with the number of glossary terms and verses, and any meaning or reference you had to settle from a chapter.

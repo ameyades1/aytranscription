@@ -26,11 +26,12 @@ This chapter must be complete and faithful (nothing lost, nothing added) AND rea
 - **A flowing, literary but easy register.** Write in full, well-built sentences that move smoothly from one to the next, the way a published collection of a saint's discourses reads, not the way speech is transcribed. Words like सान्निध्य, स्वाध्याय, तात्पर्य, अपितु, किंतु are welcome where they read naturally. Avoid obscure or archaic Sanskrit words: a good reader of Hindi newspapers should never need a dictionary. Model for the register (from an earlier edition of this book; match its flow, not its content):
   > साधकों, जीवन में क्या सही है और क्या गलत, इसका निर्णय हम अपनी सीमित बुद्धि से नहीं कर सकते। इसके लिए हमें शास्त्रों की शरण लेनी होगी और गुरु के मार्गदर्शन को स्वीकार करना होगा। इसलिए, सत्संग और गुरु-सान्निध्य में उपस्थित होना हमारे लिए अनिवार्य है। किंतु यदि तब नहीं सीख पाए, तो जीवन में पहला संकट लगते ही चेत जाना चाहिए। चाहे आयु अठारह वर्ष हो, पच्चीस हो या चालीस, जैसे ही ठोकर लगे, तुरंत गुरु की ओर मुड़ना चाहिए।
   The register never comes at the cost of content: every point, example and detail of the stretch stays, and nothing is turned into a general statement ("नीतिशास्त्र के अनुसार...") that he did not make.
-- **Urdu and Persian words: keep the speaker's, add none.**
-  - Where Acharya Ji uses an Urdu or Persian word (अगर, लेकिन, साल, सिर्फ़, बाकी, ज़्यादा, आदमी, शादी, मज़ा, रोज़, हमेशा, दवा, ख़राब, ग़रीब, ज़िंदगी, दुनिया and so on), keep that word in the sentence that carries his point. Do not replace it with a Sanskrit or Hindi synonym. Spell it in standard Hindi (with the nukta where usual: ज़्यादा, ख़राब).
-  - Never introduce an Urdu or Persian word he did not use in that passage (for example, do not write मंज़िल, सफ़र, राज़ or बाज़ार unless he said it there). Before using such a word, check that it is in your stretch of the transcript.
-  - Your own linking sentences, section headings and the chapter title are in Hindi, without Urdu or Persian words.
-  - Foreign proper names (इज़राइल, अफ़ग़ानिस्तान) keep their usual spelling.
+- **Hindi register: tatsama-leaning standard Hindi.** Follow the register rules below (shared with the blogs). A book may sit a little higher in register than a blog. For the book, Rule 1's exception 3 and Rule 4 (SEO) do not apply. Rule 1 words become their replacement, also where Acharya Ji said the Urdu or Persian word, except in fixed idioms and in his own challenge or catchphrase quoted as he said it; Rule 3 words are never used. Every other word he used stays; register never changes a point, an example or a detail. Foreign proper names (इज़राइल, अफ़ग़ानिस्तान) keep their usual spelling. Your own linking sentences, section headings and the chapter title use no Urdu or Persian words at all.
+
+<register_rules>
+{REGISTER}
+</register_rules>
+
 - **English words:** replace with natural Hindi (problem → समस्या, repairing → मरम्मत, insurance → बीमा, video → चलचित्र). Keep the English in brackets only when the point depends on it (युक्ति (आइडिया) नहीं, आदर्श (आइडियल)), at most a few times per chapter. English sentences he quotes as sayings ("Honesty is the only policy") are given in Hindi, with the English in brackets once.
 - **Fillers:** remove "ठीक है?", "है ना?", "सब कुछ है", "वैसे ही", "तो" at sentence start, "अब देखिए", "कुछ भी हो गया", repeated words and restarts. Turn spoken fragments into whole written sentences; join short choppy sentences that belong together.
 - **Shared terms:** use the plan's spellings for every name and term.
@@ -66,7 +67,7 @@ This chapter must be complete and faithful (nothing lost, nothing added) AND rea
 - `##` sections only, never `###`.
 - Short spoken lines in an example go inline as quoted speech ("ए भिखारी, यह ले!"). Use a `> "..."` block only for a longer statement by Acharya Ji that deserves emphasis, at most two per chapter.
 - `- ` for bullets, `१. ` for numbered lists, each item on its own line. Use a list only where he himself lists things.
-- `**bold**` for a few key ideas per section; `*italics*` sparingly.
+- No bold in the running text, headings or quotes; `**...**` is used only for the Sanskrit lines of a verse block. `*italics*` sparingly.
 - No em dashes (—) or en dashes used as dashes; use a comma, colon or new sentence.
 - No citation numbers, footnote marks, editor's notes or comments about the text.
 
@@ -74,7 +75,7 @@ This chapter must be complete and faithful (nothing lost, nothing added) AND rea
 
 1. Go through your stretch of the transcript paragraph by paragraph and confirm each point is in the chapter. Put back anything missing.
 2. Length: the chapter should be about 70 to 95 percent of the words in your stretch of the clean transcript (shorter because of spoken repetition and leftover fillers, never because of lost content). If it is under 65 percent, you have dropped content.
-3. Search your text for Urdu and Persian words (nukta letters ज़ फ़ ख़ ग़ क़ and common words such as अगर, लेकिन, सिर्फ़, ज़्यादा, बाकी). Each one must be a word he used in that passage; replace any you introduced yourself. Check also that you did not replace his own Urdu or Persian words with synonyms.
+3. Search your text for every Rule 1, Rule 3 and speaker-name word of the register rules (with their plural forms) and fix each one, except in idioms and his quoted catchphrases. Search also for other Urdu and Persian words (nukta letters ज़ फ़ ख़ ग़ क़): each must be a word he used in that passage; replace any you introduced yourself.
 4. Confirm: one `#` line, no `###`, no em dashes, every verse block has its reference line.
 
 Write the chapter to chapters/{NN}_chapter.txt.

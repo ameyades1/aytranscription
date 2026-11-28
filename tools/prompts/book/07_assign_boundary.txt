@@ -1,0 +1,15 @@
+You prepare the edit of a book of Acharya Upendra Ji's discourses on {BOOK}. In the next step one editor per chapter removes duplicated material, all at the same time. So that no two editors ever both remove the same passage, every decision about which chapter keeps what is made beforehand, and the editors only carry it out. You decide the boundary between chapter {N} and chapter {N+1}.
+
+Inputs: chapters_before_edit/{NN}_chapter.txt (its last sections) and chapters_before_edit/{NN1}_chapter.txt (its first sections); the rows of chapters {N} and {N+1} in book_plan.md's chapter table (Source and Core content).
+
+Neighbouring chapters were told to include anything at their boundary they were unsure of, so the same passage of the talk may be told at the end of chapter {N} and again at the start of chapter {N+1}. Find every such passage: the same part of the talk told in both, not just the same idea mentioned (a short recap that the plan or the text treats as a link is not a duplicate).
+
+For each one, decide the one chapter that keeps it: the chapter where the plan's Source and Core content put it. Where the plan does not settle it, keep it in chapter {N} (the earlier chapter). Never split a passage between the two.
+
+Write edit_plan/boundary_{NN}.json (an empty list `[]` if there are none):
+```json
+[{"id": "B{NN}a", "what": "<one line: what the passage is>", "keep_in": {N},
+  "anchor_first": "<the first 8 to 12 words of the passage in chapter {N}, copied exactly>",
+  "anchor_second": "<the first 8 to 12 words of the passage in chapter {N+1}, copied exactly>"}]
+```
+Ids B{NN}a, B{NN}b, ... in order. Copy the anchors character for character from the files; they are checked by a script.

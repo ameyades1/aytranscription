@@ -1,6 +1,7 @@
 # Hindi register: tatsama-leaning standard Hindi
 
-Shared by `transcript_to_blog.txt` and `transcript_to_chapter.txt`, and read by
+Shared by `transcript_to_blog.txt`, `transcript_to_chapter.txt` and the book prompts
+(`tools/prompts/book/`, filled in by `tools/book/book.sh`), and read by
 `tools/check_hindi_register.py`. The lists use the form `word → replacement`, one per line; keep
 that form so the script can read them.
 

@@ -48,7 +48,9 @@ failures. Logs: `tools/batch_logs/book/<book>/`.
 | `plan` | `03_book_plan.txt` | `book_plan.md`, `chapters.txt`, `book.json` | Check every session appears in `chapters.txt`, then go straight on to `write`; the user reviews the whole book at the end, not the plan. |
 | `write` | `04_write_chapter.txt`, then `05_review_chapter.txt` | `drafts/NN_chapter.txt` (before review), `chapters/NN_chapter.txt` (after), `stretch/NN.json`, `reviews/NN_review.md` and `.json` | Read `reports/book_report.md` (built at the end of the step). `chapters/` fills before review, so count progress by `reviews/*.json`. Most flags are mechanical (length a little over 95%, loanwords counted as Urdu); re-run a chapter only for a real problem (under 65% of source, or a failed or missing review) by deleting its `drafts/`, `chapters/`, `stretch/` and `reviews/` files. List the rest in the summary. |
 | `verses` | `06_verify_verses.txt` | `verses_report.md`, `.json`; certain fixes applied | Keep the "needs human check" list for the end-of-book summary and go on. |
-| `edit` | `07_edit_book.txt` | edited chapters (originals kept in `chapters_before_edit/`), `front_matter.txt`, `back_matter.txt`, `edit_log.md` | The editorial items (personal remarks, institutional points, health remarks) are left for the user; list them in the end-of-book summary and go on. |
+| `edit` | `07_assign_repeated.txt` and `07_assign_boundary.txt` (per boundary), then `07_edit_chapter.txt` per chapter, then `07_front_matter.txt` and `07_back_matter.txt` | edited chapters (originals kept in `chapters_before_edit/`), `edit_log/NN.md`, `edit_notes/NN.json`, `front_matter.txt`, `back_matter.txt`, `edit_log.md` (all logs joined) | One editor per chapter, in parallel (`JOBS`): each edits only its own chapter and reads its neighbours from `chapters_before_edit/`, so none needs the whole book in context. Who keeps each duplicated passage is decided first, once, in `edit_plan/` (checked by `tools/book/edit_plan.py validate`); editors only carry it out, and `edit_plan.py check` then confirms every kept copy is still in its keeper chapter. If either fails, the step stops and names the files or chapters to delete and re-run. The front and back matter are written from the small per-chapter notes. The editorial items (personal remarks, institutional points, health remarks) are left for the user; list them in the end-of-book summary and go on. |
+| `readable` | `08_readability.txt` per chapter | chapters as written prose (originals in `before_readable/`), `readable/NN.md` (changes, and items for the human editor) | Removes lines spoken to the hall, untangles runs of examples, evens the tone, fixes grammar; keeps every point. Then `tools/book/strip_bold.py` removes all bold except the Sanskrit verse lines. The step lists any chapter that lost over 5% of its words: check its diff against `before_readable/`. Passages in another voice and time-bound asides are only listed, for the end-of-book summary. |
+| `register` | `09_register.txt` per file | chapters, front and back matter in the register of `tools/prompts/hindi_register.md` (originals in `before_register/`), decisions in `register/<file>.md` | `tools/check_hindi_register.py` finds the Rule 1, Rule 3 and name words in each file; files with none skip the prompt. The step prints the count before and after; what is left is kept on purpose (idioms, quoted catchphrases), listed under Kept in `register/`. |
 | `report` | none | `reports/book_report.md`, `reports/chapters.json`, `reports/changes/NN_review.diff` | Run any time. |
 | `pdf` | none | `book/<book>.html`, `book/<book>.pdf`, `book/<book>.epub` | Uses `book.json` for the cover and Part pages; includes front and back matter if present. The EPUB is for e-readers and read-aloud apps: text copied or read aloud from the PDF has broken Hindi vowel signs. |
 
@@ -108,8 +110,9 @@ finished outputs, so a re-run never overwrites them, and only the files you dele
   `reports/changes/NN_review.diff`.
 - **Corrections** applied by the review per check (completeness, faithfulness, verses, language,
   format) and items left for a human.
-- **Urdu/Persian:** how many of the speaker's Urdu or Persian word uses the chapter kept (they should
-  be kept), and any such words it added that are not in its source stretch (there should be none).
+- **Register:** Rule 1, Rule 3 and speaker-name words of `tools/prompts/hindi_register.md` still in
+  the chapter (as `tools/check_hindi_register.py` counts them); the `register` step clears them,
+  except the ones it keeps on purpose.
 - **Checks:** sections (5 to 8), verse blocks, तू/तुम outside quotes, dashes,
   `###`, title format.
 
@@ -132,6 +135,6 @@ step finished without checking its outputs exist.
 
 From CLAUDE.md: never attribute to Acharya Ji a teaching, story or quote not in the transcript;
 Gita Press is the authority for scripture; one `#` title, `##` sections only, no em dashes. The
-prompts add: keep everything in the first draft (editorial cuts happen later, by a human); keep the
-speaker's own Urdu and Persian words but add none (headings, titles and linking sentences are in
-Hindi); a flowing literary register that never costs content; the reader is addressed as आप.
+prompts add: keep everything in the first draft (editorial cuts happen later, by a human); the
+tatsama-leaning register of `tools/prompts/hindi_register.md`, as the blogs (Rule 1 words replaced
+even where the speaker said them, except idioms and his quoted catchphrases; no SEO exceptions); a flowing literary register that never costs content; the reader is addressed as आप.

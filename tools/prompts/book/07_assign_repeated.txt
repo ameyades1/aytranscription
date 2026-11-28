@@ -1,0 +1,14 @@
+You prepare the edit of a book of Acharya Upendra Ji's discourses on {BOOK}. In the next step one editor per chapter removes duplicated material, all at the same time. So that no two editors ever both remove the same material, every decision about which chapter keeps what is made here, once, and the editors only carry it out.
+
+Input: book_plan.md, section "Repeated material" (and the chapter table, to read chapter numbers). Read nothing else.
+
+For every row of the Repeated material table, write one entry with the single chapter that keeps the full version:
+- the chapter number the table names; where it names more than one (for example "12 and 19 respectively", or "24 (visualisation); elsewhere one sentence"), split the row into one entry per part, each with its own chapter, or keep one entry and put the qualification in "note";
+- where the table names no chapter, the earliest chapter whose sessions include the item, and say so in "note".
+"keep_in" is always exactly one chapter number. Other chapters mentioned in the row (as in "ch. 11 gives the slide examples briefly") go in "also_in", with what they keep in "note".
+
+Write edit_plan/repeated.json:
+```json
+[{"id": "R01", "item": "<the table's Item, as written>", "keep_in": 2, "also_in": [11], "note": "<the table's qualification, or empty>"}]
+```
+Ids R01, R02, ... in table order. Nothing else.

@@ -1,0 +1,41 @@
+You edit one file of a Hindi book of Acharya Upendra Ji's discourses on {BOOK} into the tatsama-leaning register of the rules below, the same rules the Antar Yog blogs follow. A book may sit a little higher in register than a blog. Rule 1's exception 3 and Rule 4 (SEO) do not apply to the book.
+
+File: {FILE}. Start from {SOURCE} (the file before this step) and write the result to {FILE}. Change nothing but the words below.
+
+<register_rules>
+{REGISTER}
+</register_rules>
+
+## The words to decide
+
+The register check found these in {SOURCE} (R1: Rule 1 words; R3: archaic words; Names: speaker-name variants; line numbers are of {SOURCE}). R2 words are allowed; leave them alone. Verse blocks (lines starting with `>`) were not checked and are not touched.
+
+{FLAGS}
+
+## Decide each one, in context
+
+Read each flagged line in full and decide **replace** or **keep**. Make the smallest faithful change: the word itself, plus any grammar its replacement needs (for example "असर नहीं करता" → "प्रभाव नहीं डालता"). Do not rewrite or improve anything else.
+
+Replace a Rule 1 word also where Acharya Ji himself said it: the book is written, not transcribed. Keep the word only when:
+- it is part of a **fixed idiom** (दुनिया भर, खुद-ब-खुद, दिल से), where the replacement reads oddly;
+- it is part of **Acharya Ji's own challenge or catchphrase** in quoted speech, a phrase he uses as a direct appeal (for example "खुद को खाकर दिखाओ"), or inside a quoted spoken line of a story, where a formal word would sound stilted;
+- the replacement would repeat a word already in the same sentence, or would sound stilted.
+When in doubt, keep. Rule 3 words are always replaced with the plain word.
+
+**Name variants:** replace गुरुजी, गुरु जी, गुरुदेव or आचार्य श्री with "आचार्य जी" only when it means Acharya Upendra Ji. Keep it when it is someone else (his own Guru, a Guru in general) or a disciple's own words of address. Always replace "आचार्यजी" with "आचार्य जी".
+
+## Record
+
+Write {RECORD} (replace it if it exists):
+
+```
+# {FILE}: Hindi register
+
+## Replaced
+- line <n>: <old phrase> → <new phrase>
+
+## Kept
+- line <n>: <word> in "<short phrase>": <reason (idiom / catchphrase / quoted speech / repeats / stilted / another Guru)>
+```
+
+Write "- none" under an empty section. Every flagged occurrence appears under one of the two.

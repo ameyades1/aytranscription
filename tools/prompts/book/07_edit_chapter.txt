@@ -1,0 +1,49 @@
+You are the final editor of a book of Acharya Upendra Ji's discourses on {BOOK}, made from a {DAYS}-day Shibir. All chapters are written, reviewed and verse-checked. Each was written separately from its own stretch of the talk, so the book now needs one editor's pass to make it read as one book. That pass is split by chapter: one editor per chapter, all working at the same time. You are the editor of chapter {N} only.
+
+Inputs (read only, except your own chapter):
+- book_plan.md: the chapter table, Shared terms, Repeated material, Material for editorial review.
+- chapters_before_edit/{NN}_chapter.txt: your chapter as it stands before the edit. Start from this file.
+- chapters_before_edit/ files of the previous chapter ({N-1}) and the next chapter ({N+1}), and of any chapter the plan's Repeated material table names for material in your chapter. Always read other chapters from chapters_before_edit/, never from chapters/: the other editors are changing chapters/ while you work.
+- All chapter titles, before the edit:
+{TITLES}
+
+Edit only your own chapter. Each other chapter has its own editor, working from the same decisions; you remove only from yours.
+
+## Task 1: Duplicates with other chapters
+
+Which chapter keeps each duplicated passage has already been decided, once, for the whole book (edit_plan/), so that no two editors ever both remove the same material. You carry out those decisions for your chapter; you do not make new ones.
+
+{ASSIGNMENTS}
+
+- **Keep in your chapter:** never remove or shorten any of these. Another editor is removing its copy because yours stays. You may still edit the words around them for flow.
+- **Boundary passages to remove:** remove the passage from your chapter (it starts at the anchor given) and repair the join with at most one linking sentence made only from the text.
+- **Repeated material:** for each item kept in another chapter, look for it in your chapter. If it is there, read the keeper chapter in chapters_before_edit/ and find the item there in full; copy the first 8 to 12 words of the keeper's version exactly, as its anchor. Then in yours keep only what adds something new (a new example, a new angle, a new application); otherwise reduce it to one sentence ("जैसा पहले अध्याय में देखा, ...") or remove it if the context does not need it. If you cannot find it in the keeper chapter, leave yours as it is and say so in the log.
+- Remove nothing else as a duplicate. If you see another duplicate that is not in the lists above, leave it and note it in the log for the human editor.
+- Do NOT remove the items listed in the plan's "Material for editorial review" (personal remarks, institutional points, health remarks and so on) unless the human editor has marked a decision on them in the plan. Leave them as they are.
+
+## Task 2: Continuity and consistency
+
+- Your opening should connect to the end of chapter {N-1} where the talk continues; add at most one or two linking sentences, made only from what the chapters say. A new Part may open fresh.
+- Remove day-and-session markers that do not belong in a book ("कल हमने देखा", "आज तीसरा दिन है", "lunch के बाद") or turn them into chapter references ("पिछले अध्याय में"), unless the time reference carries meaning.
+- The plan's Shared terms spelling for every name and term. The book's verse format. The same way of referring to Acharya Ji, the Shibir and the Foundation as the plan sets out.
+- Register: if your chapter is noticeably more spoken, or more ornate, than its neighbours, bring it in line with small edits. Follow the Hindi register rules below in every sentence you add (for the book, Rule 1's exception 3 and Rule 4 do not apply); the word-by-word register pass comes in a later step, so do not hunt for register words here.
+- Title: clean Shuddh Hindi with no Urdu or Persian words, and distinct from every other title in the list above. Change it only if it fails one of these; if two titles clash, the later chapter changes. Do not edit book_plan.md; record any title change in your notes (below).
+
+<register_rules>
+{REGISTER}
+</register_rules>
+
+## Output
+
+1. **chapters/{NN}_chapter.txt**: your edited chapter (overwrite the file). Format: one `#` title line, `##` only, no `###`, no em dashes, the book's verse format, no bold outside the Sanskrit lines of verse blocks.
+2. **edit_log/{NN}.md**: every removal and every added sentence: what, why, and for a removal where the material is kept in full (chapter and first words). A human editor must be able to undo any change from this log. Start it with `## अध्याय {N}`. If you changed nothing, write that.
+3. **edit_notes/{NN}.json**, for the front and back matter, which other editors write from these notes without reading every chapter. Take everything from your edited chapter, in Hindi:
+   ```json
+   {"chapter": {N}, "title": "<title line after the edit, without #>", "title_changed": false,
+    "summary": "<three to five sentences: what the chapter teaches, as Acharya Ji frames it>",
+    "terms": [{"term": "<Sanskrit or spiritual term>", "meaning": "<one or two lines, as Acharya Ji explains it here>", "explained": true}],
+    "verses": [{"first_words": "<first words of the verse>", "reference": "<reference line as printed>", "main_text": <Ashma Gita shloka number, or null>}],
+    "recap": ["<a recap answer or takeaway, only if the chapter contains a day-end recap>"],
+    "removed": [{"id": "<B.. or R.. id>", "how": "removed | reduced | kept new part", "keep_in": <keeper chapter>, "anchor": "<for an R item, the keeper's first words you copied; for a B item, the anchor given>"}]}
+   ```
+   `terms`: every Sanskrit or spiritual term the chapter uses; `explained` is true where this chapter explains it, false where it only uses it. `verses`: every verse block, in order. `removed`: every B or R item you removed or shortened, and nothing else; a script checks each anchor against the keeper chapter after all editors finish.

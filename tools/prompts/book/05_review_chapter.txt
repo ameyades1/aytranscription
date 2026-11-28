@@ -33,10 +33,16 @@ List each problem with the correction. If you are not certain of the Gita Press 
 
 ## Check 4: Language
 
-- Urdu or Persian words (any word with ज़ फ़ ख़ ग़ क़, and words such as अगर, लेकिन, साल, सिर्फ़, बाकी, ज़्यादा, आदमी, शादी, मज़ा, रोज़, हमेशा, दवा, मंज़िल, बाज़ार): the speaker's own are kept, so check each against the transcript passage.
-  - **Added:** an Urdu or Persian word the speaker did not use in that passage, or one in a heading, the title or a linking sentence: list it with a Hindi replacement.
-  - **Replaced:** a place where the speaker used an Urdu or Persian word and the chapter put a Sanskrit or Hindi synonym in its place (साल → वर्ष, शादी → विवाह, अगर → यदि): list it with the speaker's word restored.
+- Hindi register, by the rules below (for the book, Rule 1's exception 3 and Rule 4 do not apply):
+  - **Rule 1 and speaker-name words** left in the text, outside fixed idioms and his quoted catchphrases: list each with its replacement, also where the speaker used the word himself.
+  - **Rule 3 words** (archaic): list each with the plain word.
+  - **Added Urdu or Persian words** not in the rules' lists (any word with ज़ फ़ ख़ ग़ क़, such as मंज़िल, बाज़ार) that the speaker did not use in that passage, or any in a heading, the title or a linking sentence: list each with a Hindi replacement. His own uses of words not in the lists stay.
   Foreign proper names keep their usual spelling.
+
+<register_rules>
+{REGISTER}
+</register_rules>
+
 - English words that should be Hindi; English in brackets used more than a few times.
 - Register: passages that still read as transcribed speech (choppy fragments, spoken loops) where a flowing written sentence would carry the same content; suggest the smoother sentence, keeping every point.
 - Fillers left over ("ठीक है?", "है ना?", "सब कुछ है", "अब देखिए"); spoken fragments that are not whole sentences.
@@ -47,7 +53,7 @@ List each problem with the correction. If you are not certain of the Gita Press 
 
 ## Check 5: Format and flow
 
-- One `# अध्याय <Devanagari N>: ...` line; 5 to 8 `##` sections; no `###`; no em or en dashes; verse blocks formatted with bold lines, meaning, reference; no citation numbers or editor's notes; quote blocks used for at most two longer statements.
+- One `# अध्याय <Devanagari N>: ...` line; 5 to 8 `##` sections; no `###`; no em or en dashes; verse blocks formatted with bold lines, meaning, reference; no bold (`**`) outside the Sanskrit lines of verse blocks; no citation numbers or editor's notes; quote blocks used for at most two longer statements.
 - Sections that do not open with a sentence stating their idea; jumps with no link; paragraphs over about eight sentences.
 
 ## Check 6: Stretch record

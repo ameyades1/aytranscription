@@ -10,8 +10,8 @@ For every chapter it measures, from the files the book steps leave behind:
   saved as a diff in reports/changes/NN_review.diff;
 - review: corrections applied per check and left for a human (reviews/NN_review.json);
 - checks: sections, verse blocks, तू/तुम outside quotes, dashes, headings;
-- Urdu/Persian words: the speaker's are kept, so it reports how many of his uses the chapter kept,
-  and flags only words the chapter added (not used anywhere in its source stretch).
+- register: words of tools/prompts/hindi_register.md still in the chapter (Rule 1, Rule 3 and
+  speaker-name variants, as tools/check_hindi_register.py counts them); the register step fixes them.
 For the whole book it adds coverage: transcript text that no chapter's stretch includes.
 """
 import difflib
@@ -20,29 +20,14 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import check_hindi_register as register  # noqa: E402
+
 TARGET = (70, 95)          # chapter words as percent of its clean-transcript source stretch
 SECTIONS = (5, 8)
-# Urdu/Persian nukta letters (qa, kha, gha, za, fa, yya), precomposed or as letter + nukta sign.
-# The Hindi letters U+095C and U+095D (retroflex ra, rha) are not matched.
-NUKTA = re.compile("[\u0958\u0959\u095A\u095B\u095E\u095F]|[\u0915\u0916\u0917\u091C\u092B\u092F]\u093C")
-URDU = set("""मंजिल मंज़िल जिंदगी ज़िंदगी दुनिया वक्त वक़्त साल हमेशा सिर्फ सिर्फ़ ज्यादा ज़्यादा कोशिश
-मुश्किल आसान फायदा फ़ायदा नुकसान नुक़सान फर्क फ़र्क़ हक हक़ हिस्सा सजा सज़ा जेल शादी तलाक तलाक़ खराब
-ख़राब खुशी ख़ुशी गम ग़म दर्द दिमाग दिमाग़ इंसान आदमी किस्मत क़िस्मत असर इस्तेमाल जरूरी ज़रूरी जरूर ज़रूर
-बिल्कुल शुरू खत्म ख़त्म रास्ता तरीका तरीक़ा मजा मज़ा यानी लेकिन अगर सरकार दवा बाकी बाक़ी""".split())
 TU = set("तू तुम तुझे तुझको तेरा तेरी तेरे तुम्हें तुम्हारा तुम्हारी तुम्हारे तुमको".split())
+RULES = register.load_rules()
 PUNCT = "।॥,.;:!?\"'“”‘’()[]{}-–—…"
-
-
-def urdu_words(text):
-    """Counter of Urdu/Persian words in text, keyed without the nukta so spellings match."""
-    from collections import Counter
-    out = Counter()
-    import unicodedata
-    for t in (norm(x) for x in text.split()):
-        if t in URDU or NUKTA.search(t):
-            # NFD splits precomposed nukta letters (ख़ -> ख + nukta), so ख़र्च and खर्च match
-            out[unicodedata.normalize("NFD", t).replace("\u093c", "")] += 1
-    return out
 
 
 def words(text):
@@ -161,6 +146,8 @@ def chapter_rows(book):
             title = text.splitlines()[0].lstrip("# ").strip() if text.strip() else ""
             row.update(status="reviewed" if review_counts(book, nn) else "written",
                        title=title, words=words(text), **checks(text))
+            counts, _, _ = register.check(final, RULES)
+            row["register"] = {g: dict(counts[g]) for g in ("R1", "R3", "Names") if counts[g]}
             ranges = stretch_ranges(book, nn)
             if ranges:
                 src_words = sum(last - first for _, first, last, _ in ranges)
@@ -170,14 +157,6 @@ def chapter_rows(book):
                 row["pct"] = round(100 * row["words"] / src_words, 1) if src_words else None
                 for part, first, last, _ in ranges:
                     covered.setdefault(part, []).append((first, last, n))
-                spoken = urdu_words(stretch_text(book, ranges))
-                written = urdu_words(outside_quotes(text))
-                row["urdu_speaker"] = sum(spoken.values())
-                row["urdu_kept"] = sum(min(written[w], c) for w, c in spoken.items())
-                import unicodedata
-                src_tokens = {unicodedata.normalize("NFD", norm(t)).replace("\u093c", "")
-                              for t in stretch_text(book, ranges).split()}
-                row["urdu_added"] = sorted(w for w in written if w not in src_tokens)
             if draft.exists():
                 d = draft.read_text(encoding="utf-8")
                 row["draft_words"] = words(d)
@@ -228,10 +207,8 @@ def flags(row):
     for key, label in (("h3", "### headings"), ("dashes", "dashes"), ("tu_tum", "तू/तुम outside quotes")):
         if row.get(key):
             out.append("%d %s" % (row[key], label))
-    if row.get("urdu_added"):
-        out.append("Urdu/Persian added (not in source): " + ", ".join(row["urdu_added"]))
-    if row.get("urdu_speaker", 0) >= 10 and row["urdu_kept"] < 0.5 * row["urdu_speaker"]:
-        out.append("speaker's Urdu/Persian kept %d of %d" % (row["urdu_kept"], row["urdu_speaker"]))
+    if row.get("register"):
+        out.append("register: " + ", ".join("%s %d" % (g, sum(c.values())) for g, c in row["register"].items()))
     if row.get("title_ok") is False:
         out.append("title line format")
     if row.get("review") and row["review"].get("pending"):
@@ -264,8 +241,8 @@ def markdown(book, rows, cov):
           "| Transcript words in no chapter | %d |" % sum(c["uncovered"] for c in cov),
           "| Review corrections applied | %s |" % ", ".join("%s %d" % (k, sums[k]) for k in keys[:-1]),
           "| Review items left for a human | %d |" % sums["pending"],
-          "| Speaker's Urdu/Persian word uses kept | %d of %d |" % (
-              sum(r.get("urdu_kept", 0) for r in done), sum(r.get("urdu_speaker", 0) for r in done)),
+          "| Register words left (Rule 1, Rule 3, names) | %d |" % sum(
+              sum(c.values()) for r in done for c in r.get("register", {}).values()),
           "| Chapters with flags | %d |" % sum(1 for r in done if flags(r)), ""]
     vr = book / "verses_report.json"
     if vr.exists():
