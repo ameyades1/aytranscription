@@ -1,0 +1,27 @@
+{
+ "type": "compare",
+ "section": {"hi": "खुश होकर करना: जब काम ही आनंद हो", "en": "Acting from Happiness: When the Work Itself Is Joy"},
+ "title": {"hi": "कर्म करने के दो तरीके", "en": "Two Ways to Act"},
+ "vs": true,
+ "columns": [
+  {
+   "label": {"hi": "खुश होने के लिए करना", "en": "Acting to become happy"},
+   "note": {"hi": "बदले में कुछ मिलेगा, इसलिए", "en": "because something comes back"},
+   "items": [
+    {"hi": "वेतन और पदोन्नति के लिए काम", "en": "work for a salary and a promotion"},
+    {"hi": "अपेक्षा और स्वार्थ", "en": "expectation and self-interest"},
+    {"hi": "खुशी टिकती नहीं, अंत में दुख", "en": "happiness does not last; suffering follows"}
+   ]
+  },
+  {
+   "label": {"hi": "खुश होकर करना", "en": "Acting from happiness"},
+   "note": {"hi": "जैसे चित्रकार", "en": "like the painter"},
+   "items": [
+    {"hi": "पैसे के बिना भी आनंद", "en": "joy even without being paid"},
+    {"hi": "काम ही मेरी लगन है", "en": "the work is my passion"},
+    {"hi": "काम खेल जैसा लगे", "en": "work feels like play"}
+   ]
+  }
+ ],
+ "footer": {"hi": "हमें खुश होकर करना है, खुश होने के लिए नहीं।", "en": "We must act from happiness, not in order to become happy."}
+}
