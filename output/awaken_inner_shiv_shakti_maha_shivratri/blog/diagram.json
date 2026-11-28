@@ -1,0 +1,28 @@
+{
+ "type": "triad",
+ "section": {
+  "hi": "तीन दल वाला बिल्व पत्र: तीन से परे जाने का संकल्प",
+  "en": "The Three-Leaved Bilva: A Resolve to Go Beyond Three"
+ },
+ "title": {
+  "hi": "बिल्व पत्र: तीनों के तीन अर्पण",
+  "en": "The Bilva Leaf: Three Triads Offered"
+ },
+ "items": [
+  {
+   "label": {"hi": "तीन गुण", "en": "The three gunas"},
+   "note": {"hi": "सत्व, रज और तम", "en": "sattva, rajas and tamas"},
+   "sub": {"hi": "परे: गुणत्रयातीत", "en": "beyond: gunatrayatita"}
+  },
+  {
+   "label": {"hi": "तीन शरीर", "en": "The three bodies"},
+   "note": {"hi": "स्थूल, सूक्ष्म और कारण शरीर", "en": "physical, subtle and causal body"},
+   "sub": {"hi": "इन तीनों से भी परे", "en": "go beyond all three"}
+  },
+  {
+   "label": {"hi": "तीन काल", "en": "The three times"},
+   "note": {"hi": "भूत, वर्तमान और भविष्य", "en": "past, present and future"},
+   "sub": {"hi": "परे: कालातीत", "en": "beyond: kalatita"}
+  }
+ ]
+}
