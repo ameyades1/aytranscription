@@ -1,0 +1,29 @@
+{
+ "type": "steps",
+ "section": {
+  "hi": "क्या पूरा जीवन केवल काम में बीतेगा?",
+  "en": "Will Your Whole Life Go Into Work?"
+ },
+ "title": {
+  "hi": "बाँस-कूद: कर्मयोग से ज्ञानयोग तक",
+  "en": "The Pole Vault: From Karma Yoga to Jnana Yoga"
+ },
+ "items": [
+  {
+   "label": {"hi": "बाँस के साथ दौड़", "en": "Running with the pole"},
+   "note": {"hi": "जीवन के अधिकांश भाग में कर्म", "en": "action fills most of your life"}
+  },
+  {
+   "label": {"hi": "बाँस टिकाकर ऊपर उठना", "en": "Planting it, rising up"},
+   "note": {"hi": "कर्मयोग एक कदम आगे ले जाता है", "en": "Karma Yoga carries you one step further"}
+  },
+  {
+   "label": {"hi": "बाँस छोड़ना", "en": "Letting go of the pole"},
+   "note": {"hi": "समय आने पर स्वयं निवृत्त होना", "en": "stepping back of your own accord"}
+  },
+  {
+   "label": {"hi": "शिखर: ज्ञानयोग", "en": "The summit: Jnana Yoga"},
+   "note": {"hi": "जहाँ ज्ञाननिष्ठा स्थिर होती है", "en": "where jnana-nishtha becomes firm"}
+  }
+ ]
+}
