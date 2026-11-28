@@ -1,0 +1,16 @@
+{
+ "type": "triad",
+ "section": {"hi": "एक प्रेम, अनेक नाम", "en": "One Love, Many Names"},
+ "title": {"hi": "एक प्रेम, तीन नाम", "en": "One Love, Three Names"},
+ "items": [
+  {"label": {"hi": "स्नेह", "en": "Sneha (affection)"},
+   "note": {"hi": "छोटे के प्रति प्रेम", "en": "love for someone younger"},
+   "sub": {"hi": "जैसे किसी बच्चे के प्रति", "en": "such as a child"}},
+  {"label": {"hi": "प्रेम या मित्रता", "en": "Prem or mitrata"},
+   "note": {"hi": "बराबर वाले के प्रति प्रेम", "en": "love for an equal"},
+   "sub": {"hi": "अपनी उम्र के बराबर वाला", "en": "someone of your own age"}},
+  {"label": {"hi": "आदर और सम्मान", "en": "Aadar and samman"},
+   "note": {"hi": "बड़ों के प्रति प्रेम", "en": "love for elders"},
+   "sub": {"hi": "अपने से बड़े के प्रति", "en": "someone older than you"}}
+ ]
+}
