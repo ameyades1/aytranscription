@@ -246,31 +246,41 @@ English: https://blogs.antaryogfoundation.in/<english-slug>/
 The manifests are rewritten without rebuilding the zips by
 `python3 tools/make_wave_zips.py --manifests-only`.
 
-## Hindi URLs: /hi/<english-slug>
+## Hindi URLs: /hi/<english-slug>-hi/
 
-Wanted: the English post at `/<english-slug>/` and its Hindi translation at `/hi/<english-slug>/`.
-Today the Hindi post gets its own Latin slug from seo.json (for example `/hi/pashu-bali-ka-arth/`).
+**Decision (26 Nov 2026): free Polylang, not Polylang Pro.** The English post is at
+`/<english-slug>/` and its Hindi translation at `/hi/<english-slug>-hi/`. For example:
 
-- **WordPress needs a unique slug per post**, so with free Polylang the Hindi post would become
-  `<english-slug>-2`. Only **Polylang Pro** ("Share slugs", paid) allows the same slug in each language.
-- **The importer refuses it now**: it rejects two files with the same slug, and its "slug already
-  exists" check is not per language.
-- With Polylang Pro, the changes needed are:
-  - `tools/make_post_zip.py`: give the Hindi post the English slug.
-  - Importer: allow the same slug across languages, check existing posts per language, find
-    link targets per language, and save the Hindi post through Polylang so it keeps the shared slug.
-  - Then test on staging that both URLs open the right post and the language switch and hreflang work.
-- Without Polylang Pro, the nearest is `/hi/<english-slug>-hi/`.
+- English: `https://blogs.antaryogfoundation.in/balance-the-three-gunas/`
+- Hindi: `https://blogs.antaryogfoundation.in/hi/balance-the-three-gunas-hi/`
 
-**Decision (26 Nov 2026): `/hi/<english-slug>-hi/`.** Done:
-- `seo.json` of all 146 talks: the Hindi slug is now the English slug with `-hi`; the JSON copies
-  in `seo_report.md` / `seo_fix.md` were updated to match.
-- `tools/make_post_zip.py` always builds the Hindi slug from the English one, so Hindi in-text and
-  Also read links also point to `/hi/<english-slug>-hi/`.
-- `tools/check_seo.py` fails a talk whose Hindi slug is not the English slug with `-hi`.
+**Why the `-hi` suffix:**
+
+- **WordPress needs a unique slug for each post**, even across languages. With free Polylang, two
+  posts can't share a slug; WordPress would rename the second one `<english-slug>-2`.
+- Only **Polylang Pro** (paid, "Share slugs") allows the same slug in each language, which would
+  give `/hi/<english-slug>/`.
+- We chose free Polylang, so the Hindi slug is the English slug plus `-hi`. It stays unique, is
+  predictable, and is clearly the Hindi version of the English post.
+
+**Done:**
+
+- `seo.json` of all 146 talks: the Hindi slug is the English slug with `-hi`. The JSON copies in
+  `seo_report.md` and `seo_fix.md` match.
+- `tools/make_post_zip.py` always builds the Hindi slug from the English one, so Hindi in-text links
+  and "Also read" links point to `/hi/<english-slug>-hi/`.
+- `tools/check_seo.py` fails a talk whose Hindi slug isn't the English slug with `-hi`.
 - The `/seo_blog` and `/seo_blog_fix` skills and `tools/prompts/seo_blog_specialist.txt` state the rule.
-- The local test WordPress still has the Hindi posts under the old slugs; remove them before
-  re-importing there, or the importer refuses the new ones as a second Hindi post for the same talk.
+- The wave manifests (`wave-NN.txt`) list each talk's English and Hindi slugs.
+
+**If we move to Polylang Pro later** (not planned), dropping the suffix would need changes:
+
+- `make_post_zip.py`: give the Hindi post the English slug.
+- The importer: allow the same slug across languages and check existing posts per language.
+- Every published Hindi URL would change, so each old `-hi` address would need a 301 redirect.
+
+**Local test site:** its Hindi posts still have the old slugs. Remove them before re-importing
+there, or the importer will refuse the new ones as a second Hindi post for the same talk.
 
 ## Publishing order: links between posts
 
