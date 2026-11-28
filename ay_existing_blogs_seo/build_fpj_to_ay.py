@@ -19,6 +19,7 @@ MIN_MATCH = 0.8  # how closely an AY paragraph must match the FPJ text a box fol
 
 
 MAX_DESCRIPTION = 160
+MAX_TITLE = 60  # longer SEO titles are cut in search results; shorter ones go in seo_overrides.json
 YEAR = re.compile(r'\b(19|20)\d\d\b')  # titles must not date the post, e.g. FPJ's "Navratri 2023"
 
 
@@ -96,6 +97,8 @@ def main():
         for k, v in seo_overrides.get(slug, {}).items():
             seo['fpj_' + k] = seo[k]
             seo[k] = v
+        if len(seo['seo_title']) > MAX_TITLE:
+            raise SystemExit(f'{slug}: SEO title over {MAX_TITLE} characters; add a shorter one to seo_overrides.json')
         kw = focus.get(slug)
         if not kw:
             raise SystemExit(f'{slug}: no focus keyword; add one to focus_keywords.json')

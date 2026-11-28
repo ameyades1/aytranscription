@@ -15,6 +15,8 @@ Use:     Tools > FPJ SEO Sync.
      characters, which use the shortened versions)
      Titles, image alt text and keywords never carry FPJ's year ("Navratri 2023"): the build
      replaces them from seo_overrides.json and fails if a year is left.
+     SEO titles are at most 60 characters: 19 of FPJ's longer ones are shortened in
+     seo_overrides.json (Facebook and Twitter titles keep FPJ's full wording).
    - a focus keyword per post (FPJ has none). Hand-picked in focus_keywords.json; the build fails
      unless each keyword appears in the post's SEO title and in its text. Written to SureRank,
      Yoast SEO or Rank Math, and shown in the preview next to the post's current one.
