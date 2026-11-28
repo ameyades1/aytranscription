@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FPJ SEO Sync
  * Description: Copies Free Press Journal SEO data and "Read Also" boxes onto the matching AY blog posts, from the fpj_to_ay.json file built by build_fpj_to_ay.py. Previews every change, saves the old values first, and can restore them.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Site Admin
@@ -89,7 +89,7 @@ class FPJ_SEO_Sync {
           </table>
 
           <h2>3. Preview and apply</h2>
-          <p>Posts are found by slug. Posts already applied are skipped; restore one first to apply it again.</p>
+          <p>Posts are found by slug. For a post already applied, only the SEO fields (title, description, focus keyword, canonical, social, alt text, tags) are updated; its content is not changed again. Restore one first to apply everything again.</p>
           <table class="widefat striped">
             <thead><tr><th style="width:2em"><input type="checkbox" onclick="document.querySelectorAll('.fpjss-pick').forEach(c=>{if(!c.disabled)c.checked=this.checked})"></th>
               <th>AY post</th><th>SEO title: now → FPJ</th><th>Focus keyword</th><th>Meta description: now → FPJ</th><th>Read Also</th><th>State</th></tr></thead>
@@ -102,7 +102,7 @@ class FPJ_SEO_Sync {
                 $skipped = count($r['skipped_also_read'] ?? []);
                 ?>
               <tr>
-                <td><input type="checkbox" class="fpjss-pick" name="slugs[]" value="<?php echo esc_attr($slug); ?>" <?php disabled(!$post || $applied); ?>></td>
+                <td><input type="checkbox" class="fpjss-pick" name="slugs[]" value="<?php echo esc_attr($slug); ?>" <?php disabled(!$post); ?>></td>
                 <td><?php if ($post): ?><a href="<?php echo esc_url(get_edit_post_link($post->ID)); ?>"><?php echo esc_html(get_the_title($post)); ?></a><br><small><?php echo esc_html($post->post_status); ?></small><?php else: ?><?php echo esc_html($r['ay_title']); ?><br><small style="color:#b32d2e">No post with slug <code><?php echo esc_html($slug); ?></code></small><?php endif; ?></td>
                 <td><small><?php echo esc_html($now['title'] ?: '(default)'); ?></small><br>→ <?php echo esc_html($r['seo']['seo_title'] ?? ''); ?></td>
                 <td><small><?php echo esc_html($now['focus'] ?: '(none)'); ?></small><br>→ <?php echo esc_html($r['seo']['focus_keyword'] ?? ''); ?></td>
@@ -196,7 +196,7 @@ class FPJ_SEO_Sync {
         check_admin_referer('fpjss_apply');
         $data = get_option(self::OPTION_DATA, []);
         $slugs = array_map('sanitize_title', (array) ($_POST['slugs'] ?? []));
-        $parts = array_intersect((array) ($_POST['parts'] ?? []), ['seo', 'social', 'subheading', 'alt', 'tags', 'also_read']);
+        $parts = array_intersect((array) ($_POST['parts'] ?? []), ['seo', 'focus', 'social', 'subheading', 'alt', 'tags', 'also_read']);
         $canonical = in_array($_POST['canonical'] ?? '', ['ay', 'fpj', 'keep'], true) ? $_POST['canonical'] : 'ay';
         if (!$slugs) $this->redirect('error', 'Tick at least one post.');
 
@@ -204,7 +204,13 @@ class FPJ_SEO_Sync {
         foreach ($slugs as $slug) {
             $post = isset($data[$slug]) ? $this->find_post($slug) : null;
             if (!$post) { $report[] = "$slug: not found, skipped."; continue; }
-            if (get_post_meta($post->ID, self::META_APPLIED, true)) { $report[] = "$slug: already applied, skipped."; continue; }
+            if (get_post_meta($post->ID, self::META_APPLIED, true)) {
+                // already applied: update only the SEO fields (never the content again, so no box is added
+                // twice), and keep the first backup, so Restore still goes back to the post before FPJ SEO Sync
+                $meta_parts = array_values(array_diff($parts, ['subheading', 'also_read']));
+                $report[] = "$slug (already applied; SEO fields only): " . $this->apply($post, $data[$slug], $meta_parts, $canonical, false);
+                continue;
+            }
             $report[] = "$slug: " . $this->apply($post, $data[$slug], $parts, $canonical);
         }
         $this->redirect('success', implode("\n", $report));
@@ -233,7 +239,7 @@ class FPJ_SEO_Sync {
 
     /* ---------- applying one post ---------- */
 
-    private function apply($post, $r, $parts, $canonical) {
+    private function apply($post, $r, $parts, $canonical, $first = true) {
         $id = $post->ID;
         $seo = $r['seo'];
         $thumb = (int) get_post_thumbnail_id($id);
@@ -242,7 +248,14 @@ class FPJ_SEO_Sync {
         // save everything this could change, before changing it
         $meta = [];
         foreach ($this->meta_keys() as $key) $meta[$key] = metadata_exists('post', $id, $key) ? get_post_meta($id, $key, true) : null;
-        update_post_meta($id, self::META_BACKUP, [
+        if (!$first) { // keys added since the first apply (e.g. the focus keyword): back up their values now
+            $b = get_post_meta($id, self::META_BACKUP, true);
+            if (is_array($b)) {
+                foreach ($meta as $key => $value) if (!array_key_exists($key, $b['meta'])) $b['meta'][$key] = $value;
+                update_post_meta($id, self::META_BACKUP, $b);
+            }
+        }
+        if ($first) update_post_meta($id, self::META_BACKUP, [
             'content' => $post->post_content,
             'meta' => $meta,
             'thumb_id' => $thumb,

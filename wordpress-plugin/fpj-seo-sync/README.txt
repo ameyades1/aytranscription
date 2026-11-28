@@ -40,6 +40,8 @@ Safety:
 - Before changing a post, its content, SEO fields, image alt text and tags are saved in
   _fpjss_backup. "Restore" in the preview puts them all back.
 - Content changes go through wp_update_post, so WordPress also keeps a revision.
-- A post already applied is skipped until restored, so boxes are never added twice.
+- A post already applied gets only its SEO fields updated (title, description, focus keyword,
+  canonical, social, alt text, tags), never its content, so boxes are never added twice; its
+  first backup is kept, so Restore still returns it to the state before FPJ SEO Sync.
 - SEO fields are written to Yoast SEO, SureRank and Rank Math, whichever are active. With both
   Yoast and SureRank active the page shows a warning: deactivate one.
