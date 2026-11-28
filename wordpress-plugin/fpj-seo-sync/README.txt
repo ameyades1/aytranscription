@@ -15,6 +15,9 @@ Use:     Tools > FPJ SEO Sync.
      characters, which use the shortened versions)
      Titles, image alt text and keywords never carry FPJ's year ("Navratri 2023"): the build
      replaces them from seo_overrides.json and fails if a year is left.
+   - a focus keyword per post (FPJ has none). Hand-picked in focus_keywords.json; the build fails
+     unless each keyword appears in the post's SEO title and in its text. Written to SureRank,
+     Yoast SEO or Rank Math, and shown in the preview next to the post's current one.
    - Facebook and Twitter title and description (Yoast SEO only)
    - the FPJ H2 subheading, added at the top of the post
    - the featured image alt text (changes the image's alt everywhere it is used)

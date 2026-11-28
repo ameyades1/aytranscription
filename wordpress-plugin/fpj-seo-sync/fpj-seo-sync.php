@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FPJ SEO Sync
  * Description: Copies Free Press Journal SEO data and "Read Also" boxes onto the matching AY blog posts, from the fpj_to_ay.json file built by build_fpj_to_ay.py. Previews every change, saves the old values first, and can restore them.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Site Admin
@@ -82,6 +82,7 @@ class FPJ_SEO_Sync {
               <label><input type="checkbox" name="parts[]" value="social" checked> Facebook and Twitter title and description (Yoast SEO only)</label><br>
               <label><input type="checkbox" name="parts[]" value="subheading" checked> H2 subheading at the top of the post</label><br>
               <label><input type="checkbox" name="parts[]" value="alt" checked> Featured image alt text</label><br>
+              <label><input type="checkbox" name="parts[]" value="focus" checked> Focus keyword (chosen per post; FPJ has none)</label><br>
               <label><input type="checkbox" name="parts[]" value="tags"> Keywords, added as post tags</label><br>
               <label><input type="checkbox" name="parts[]" value="also_read" checked> "Read Also" boxes</label>
             </td></tr>
@@ -91,12 +92,12 @@ class FPJ_SEO_Sync {
           <p>Posts are found by slug. Posts already applied are skipped; restore one first to apply it again.</p>
           <table class="widefat striped">
             <thead><tr><th style="width:2em"><input type="checkbox" onclick="document.querySelectorAll('.fpjss-pick').forEach(c=>{if(!c.disabled)c.checked=this.checked})"></th>
-              <th>AY post</th><th>SEO title: now → FPJ</th><th>Meta description: now → FPJ</th><th>Read Also</th><th>State</th></tr></thead>
+              <th>AY post</th><th>SEO title: now → FPJ</th><th>Focus keyword</th><th>Meta description: now → FPJ</th><th>Read Also</th><th>State</th></tr></thead>
             <tbody>
             <?php foreach ($data as $slug => $r):
                 $post = $this->find_post($slug);
                 $applied = $post ? get_post_meta($post->ID, self::META_APPLIED, true) : '';
-                $now = $post ? $this->current_seo($post->ID) : ['title' => '', 'description' => ''];
+                $now = $post ? $this->current_seo($post->ID) : ['title' => '', 'description' => '', 'focus' => ''];
                 $boxes = count($r['also_read'] ?? []);
                 $skipped = count($r['skipped_also_read'] ?? []);
                 ?>
@@ -104,6 +105,7 @@ class FPJ_SEO_Sync {
                 <td><input type="checkbox" class="fpjss-pick" name="slugs[]" value="<?php echo esc_attr($slug); ?>" <?php disabled(!$post || $applied); ?>></td>
                 <td><?php if ($post): ?><a href="<?php echo esc_url(get_edit_post_link($post->ID)); ?>"><?php echo esc_html(get_the_title($post)); ?></a><br><small><?php echo esc_html($post->post_status); ?></small><?php else: ?><?php echo esc_html($r['ay_title']); ?><br><small style="color:#b32d2e">No post with slug <code><?php echo esc_html($slug); ?></code></small><?php endif; ?></td>
                 <td><small><?php echo esc_html($now['title'] ?: '(default)'); ?></small><br>→ <?php echo esc_html($r['seo']['seo_title'] ?? ''); ?></td>
+                <td><small><?php echo esc_html($now['focus'] ?: '(none)'); ?></small><br>→ <?php echo esc_html($r['seo']['focus_keyword'] ?? ''); ?></td>
                 <td><small><?php echo esc_html($now['description'] ?: '(default)'); ?></small><br>→ <?php echo esc_html($r['seo']['meta_description'] ?? ''); ?>
                   <?php echo $this->length_badge($r['seo']['meta_description'] ?? ''); ?></td>
                 <td><?php echo (int) $boxes; ?><?php if ($skipped): ?><br><small><?php echo (int) $skipped; ?> left out (no AY copy)</small><?php endif; ?></td>
@@ -256,6 +258,7 @@ class FPJ_SEO_Sync {
         }
         $fields = [];
         if (in_array('seo', $parts, true)) { $fields['title'] = $seo['seo_title'] ?? ''; $fields['description'] = $seo['meta_description'] ?? ''; }
+        if (in_array('focus', $parts, true) && !empty($seo['focus_keyword'])) $fields['focus'] = $seo['focus_keyword'];
         if ($canonical !== 'keep') $fields['canonical'] = $r['canonical_options'][$canonical] ?? '';
         if (in_array('social', $parts, true)) {
             $fields['og_title'] = $seo['og_title'] ?? ''; $fields['og_description'] = $seo['og_description'] ?? '';
@@ -391,19 +394,20 @@ class FPJ_SEO_Sync {
     private function meta_keys() {
         return ['_yoast_wpseo_title', '_yoast_wpseo_metadesc', '_yoast_wpseo_canonical',
                 '_yoast_wpseo_opengraph-title', '_yoast_wpseo_opengraph-description',
-                '_yoast_wpseo_twitter-title', '_yoast_wpseo_twitter-description',
-                'surerank_settings_general', 'rank_math_title', 'rank_math_description', 'rank_math_canonical_url'];
+                '_yoast_wpseo_twitter-title', '_yoast_wpseo_twitter-description', '_yoast_wpseo_focuskw',
+                'surerank_settings_general', 'rank_math_title', 'rank_math_description', 'rank_math_canonical_url',
+                'rank_math_focus_keyword'];
     }
 
     private function current_seo($id) {
         $active = $this->active_seo_plugins();
-        if (isset($active['yoast'])) return ['title' => get_post_meta($id, '_yoast_wpseo_title', true), 'description' => get_post_meta($id, '_yoast_wpseo_metadesc', true)];
-        if (isset($active['surerank'])) { $g = get_post_meta($id, 'surerank_settings_general', true); return ['title' => $g['page_title'] ?? '', 'description' => $g['page_description'] ?? '']; }
-        if (isset($active['rankmath'])) return ['title' => get_post_meta($id, 'rank_math_title', true), 'description' => get_post_meta($id, 'rank_math_description', true)];
-        return ['title' => '', 'description' => ''];
+        if (isset($active['yoast'])) return ['title' => get_post_meta($id, '_yoast_wpseo_title', true), 'description' => get_post_meta($id, '_yoast_wpseo_metadesc', true), 'focus' => get_post_meta($id, '_yoast_wpseo_focuskw', true)];
+        if (isset($active['surerank'])) { $g = get_post_meta($id, 'surerank_settings_general', true); $g = is_array($g) ? $g : []; return ['title' => $g['page_title'] ?? '', 'description' => $g['page_description'] ?? '', 'focus' => $g['focus_keyword'] ?? '']; }
+        if (isset($active['rankmath'])) return ['title' => get_post_meta($id, 'rank_math_title', true), 'description' => get_post_meta($id, 'rank_math_description', true), 'focus' => get_post_meta($id, 'rank_math_focus_keyword', true)];
+        return ['title' => '', 'description' => '', 'focus' => ''];
     }
 
-    /** Writes the given fields (title, description, canonical, og_*, twitter_*) to each active SEO plugin. */
+    /** Writes the given fields (title, description, focus, canonical, og_*, twitter_*) to each active SEO plugin. */
     private function save_seo($id, $f) {
         $active = $this->active_seo_plugins();
         $set = function($key, $value) use ($id) { if ($value !== '') update_post_meta($id, $key, $value); else delete_post_meta($id, $key); };
@@ -413,7 +417,8 @@ class FPJ_SEO_Sync {
         if (isset($active['yoast'])) {
             foreach (['title' => '_yoast_wpseo_title', 'description' => '_yoast_wpseo_metadesc',
                       'og_title' => '_yoast_wpseo_opengraph-title', 'og_description' => '_yoast_wpseo_opengraph-description',
-                      'twitter_title' => '_yoast_wpseo_twitter-title', 'twitter_description' => '_yoast_wpseo_twitter-description'] as $k => $key) {
+                      'twitter_title' => '_yoast_wpseo_twitter-title', 'twitter_description' => '_yoast_wpseo_twitter-description',
+                      'focus' => '_yoast_wpseo_focuskw'] as $k => $key) {
                 if ($text($k) !== null) $set($key, $text($k));
             }
             if ($url !== null) $set('_yoast_wpseo_canonical', $url);
@@ -421,7 +426,7 @@ class FPJ_SEO_Sync {
         if (isset($active['surerank'])) { // title, description and canonical share one array
             $general = get_post_meta($id, 'surerank_settings_general', true);
             if (!is_array($general)) $general = [];
-            foreach (['page_title' => $text('title'), 'page_description' => $text('description'), 'canonical_url' => $url] as $key => $value) {
+            foreach (['page_title' => $text('title'), 'page_description' => $text('description'), 'focus_keyword' => $text('focus'), 'canonical_url' => $url] as $key => $value) {
                 if ($value === null) continue;
                 if ($value !== '') $general[$key] = $value; else unset($general[$key]);
             }
@@ -430,6 +435,7 @@ class FPJ_SEO_Sync {
         if (isset($active['rankmath'])) {
             if ($text('title') !== null) $set('rank_math_title', $text('title'));
             if ($text('description') !== null) $set('rank_math_description', $text('description'));
+            if ($text('focus') !== null) $set('rank_math_focus_keyword', $text('focus'));
             if ($url !== null) $set('rank_math_canonical_url', $url);
         }
     }

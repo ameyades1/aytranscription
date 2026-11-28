@@ -50,7 +50,7 @@ Informed by `ay_vs_fpj_seo_comparison.md`.
 | Canonical URL | The user chooses in the plugin, per run: the AY page itself (default), the FPJ article, or leave unchanged. |
 | SEO title and meta description | Copy FPJ's word for word now; improve them later in a separate `/seo_blog_fix`-style pass. |
 | "Also Read" links to articles not on the AY blog (7) | Leave them out; add them once those 3 articles are on the AY blog. |
-| What else is copied from FPJ | H2 subheading, image alt text, keywords (as tags or focus keyword), and the "Also Read" boxes (117), relinked to the AY copies. |
+| What else is copied from FPJ | H2 subheading, image alt text, keywords (as tags), and a focus keyword per post (hand-picked in `focus_keywords.json`, plugin 1.3.0), and the "Also Read" boxes (117), relinked to the AY copies. |
 | What stays from AY | Post title, slug, categories, featured image. |
 | "Also Read" box look | A simple styled block with the linked post's title and featured image, labelled "Read Also" as on FPJ. |
 

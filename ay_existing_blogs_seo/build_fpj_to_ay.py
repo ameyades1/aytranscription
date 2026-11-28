@@ -3,7 +3,8 @@
 Reads identical_blogs.json, fpj_blogs/ and ay_blogs/ (never writes them). For each of the AY posts
 that has an FPJ original, the record holds:
   - seo: FPJ's SEO title, meta description, Open Graph and Twitter text, keywords, H2 subheading and
-    hero alt text, copied word for word
+    hero alt text, copied word for word, plus focus_keyword (hand-picked in focus_keywords.json; FPJ has
+    none): it must appear in the SEO title and in the AY post's text
   - canonical_options: the AY page itself and the FPJ article (the plugin lets the user choose)
   - also_read: FPJ's "Also Read" boxes, each pointing to the AY copy of its target, placed after the
     AY paragraph that matches the paragraph the box follows on FPJ
@@ -38,6 +39,11 @@ def norm(text):
     return re.sub(r'\s+', ' ', text).strip().lower()
 
 
+def words(text):
+    """Text as plain lowercase words, for finding a keyword (quotes, hyphens and punctuation ignored)."""
+    return ' ' + ' '.join(re.sub(r"[^\w]+", ' ', re.sub(r"'s\b", '', norm(text)).replace("'", '')).split()) + ' '
+
+
 def ay_paragraphs(slug):
     """The AY post's body paragraphs, in order, as in its .md (headings, images and the byline left out)."""
     lines = open(f'ay_blogs/{slug}/{slug}.md', encoding='utf-8').read().split('\n')
@@ -65,6 +71,7 @@ def main():
 
     overrides = load('description_overrides.json')  # slug -> hand-shortened description (max 160)
     seo_overrides = load('seo_overrides.json')  # slug -> {field: value}, e.g. titles without FPJ's year
+    focus = load('focus_keywords.json')  # slug -> focus keyword
     records, warnings = [], []
     for p in pairs:
         f, a = fpj[p['fpj_link']], ay[p['ay_link']]
@@ -89,6 +96,14 @@ def main():
         for k, v in seo_overrides.get(slug, {}).items():
             seo['fpj_' + k] = seo[k]
             seo[k] = v
+        kw = focus.get(slug)
+        if not kw:
+            raise SystemExit(f'{slug}: no focus keyword; add one to focus_keywords.json')
+        if YEAR.search(kw) or words(kw) not in words(seo['seo_title']):
+            raise SystemExit(f'{slug}: focus keyword "{kw}" is not in the SEO title (or has a year)')
+        if words(kw) not in words(' '.join(ay_paragraphs(slug))):
+            raise SystemExit(f'{slug}: focus keyword "{kw}" is not in the AY post text')
+        seo['focus_keyword'] = kw
         dated = [k for k, v in seo.items() if not k.startswith('fpj_') and isinstance(v, str) and YEAR.search(v)]
         if dated:
             raise SystemExit(f'{slug}: a year in {", ".join(dated)}; add a version without it to seo_overrides.json')
