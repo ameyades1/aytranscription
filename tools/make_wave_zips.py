@@ -13,7 +13,9 @@ linked as translations) with only that folder's images, so one upload in wp-admi
 whole wave. Each folder is exactly the talk's own zip from make_post_zip.py.
 
 A talk is left out (and listed) when tools/verify_seo_fix.py fails for it, as publish_wordpress.sh
-does. A manifest (wave-NN.txt) next to each zip lists the talks and their English and Hindi slugs.
+does. A manifest (wave-NN.txt) next to each zip lists the talks, their English and Hindi slugs and the
+YouTube video, so the video's description can be given the blog's link once the wave is published.
+--manifests-only rewrites the manifests without rebuilding the zips.
 """
 import argparse
 import os
@@ -25,7 +27,7 @@ import zipfile
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
-from make_post_zip import downloads  # noqa: E402
+from make_post_zip import downloads, video  # noqa: E402
 from wave_order import waves  # noqa: E402
 
 
@@ -60,6 +62,7 @@ def main():
     ap.add_argument('out', nargs='?', help='output dir (default: wave_zips/ in your Windows Downloads folder)')
     ap.add_argument('--wave', type=int)
     ap.add_argument('--waves', help='A-B')
+    ap.add_argument('--manifests-only', action='store_true', help='write the wave-NN.txt files only')
     a = ap.parse_args()
     lo, hi = 1, 10 ** 6
     if a.wave:
@@ -78,9 +81,17 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for w, talks in sorted(by_wave.items()):
             name = f'wave-{w:02d}'
-            manifest = [f'# {name}: folder | English slug | Hindi slug']
+            manifest = [f'# {name}: folder | English slug | Hindi slug | YouTube video']
             path = os.path.join(out, name + '.zip')
             count = 0
+            if a.manifests_only:
+                for order, talk in sorted(talks):
+                    folder = f'{order:03d}_{talk}'
+                    files = talk_zip(talk, tmp)
+                    manifest.append(f'{folder} | {slug_of(files["en.md"])} | {slug_of(files["hi.md"])} | {(video(talk) or ("-",))[0]}')
+                open(os.path.join(out, name + '.txt'), 'w', encoding='utf-8').write('\n'.join(manifest) + '\n')
+                print(os.path.join(out, name + '.txt'))
+                continue
             with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
                 for order, talk in sorted(talks):
                     ok, why = verified(talk)
@@ -91,7 +102,7 @@ def main():
                     files = talk_zip(talk, tmp)
                     for n, data in files.items():
                         z.writestr(f'{folder}/{n}', data)
-                    manifest.append(f'{folder} | {slug_of(files["en.md"])} | {slug_of(files["hi.md"])}')
+                    manifest.append(f'{folder} | {slug_of(files["en.md"])} | {slug_of(files["hi.md"])} | {(video(talk) or ("-",))[0]}')
                     count += 1
             open(os.path.join(out, name + '.txt'), 'w', encoding='utf-8').write('\n'.join(manifest) + '\n')
             size = os.path.getsize(path) / 1e6

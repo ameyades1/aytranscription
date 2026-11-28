@@ -115,7 +115,8 @@ python3 tools/make_wave_zips.py --waves 3-5     # some waves
 ```
 
 This writes `wave-01.zip` to `wave-30.zip` (146 talks, 5 per wave, 2.6 to 3.8 MB each) and, beside
-each, `wave-NN.txt` listing its talk folders with their English and Hindi slugs. Inside a zip, each
+each, `wave-NN.txt` listing its talk folders with their English and Hindi slugs and the talk's
+YouTube video (used after publishing; see "After publishing a wave"). Inside a zip, each
 talk has its own folder in publishing order (`011_gita_escape_cycle_of_rebirth/en.md`, `hi.md`,
 `assets/...`). A talk that fails `tools/verify_seo_fix.py` is left out and listed; on 28 Nov none was.
 
@@ -177,8 +178,73 @@ imports the same zips.
 8. **Publish on live in waves of 5**, in the order of the "Publishing waves" sheet of
    `category_mapping.xlsx` (English and Hindi of a talk together). Links to talks of later waves
    stay hidden until those are published.
-9. **After each wave and after the last**: submit the sitemap in Search Console, check that the
-   GitHub Pages copy stays noindex, and spot-check pages for one canonical tag.
+9. **After each wave and after the last**: follow "After publishing a wave" below (sitemap, Search
+   Console, YouTube descriptions); check that the GitHub Pages copy stays noindex, and spot-check
+   pages for one canonical tag.
+
+## After publishing a wave
+
+### Sitemap: nothing to edit by hand
+
+SureRank builds the sitemap itself: every **published** post is added automatically, in both
+languages (checked on the local site 29 Nov 2026: the post sitemap listed all 29 published posts,
+English and Hindi). Pending, Draft and scheduled posts are not in it until they go live.
+
+1. Open `https://blogs.antaryogfoundation.in/sitemap_index.xml` and check that the wave's 10 posts
+   (English and Hindi) are listed.
+2. Keep only one SEO plugin active (SureRank). A second one (Yoast) would publish a second sitemap.
+
+### Google Search Console
+
+**Set up once** (search.google.com/search-console): add a **Domain** property for
+`antaryogfoundation.in`, verified by a DNS TXT record at the domain registrar. Then under
+**Sitemaps** submit `https://blogs.antaryogfoundation.in/sitemap_index.xml`.
+
+**After each wave:**
+
+1. Resubmit the sitemap (optional; it makes Google look again sooner).
+2. **Ask Google to crawl key pages**: paste a post's address in the **URL Inspection** bar at the
+   top, then **Request indexing**. About 10 to 12 requests a day are allowed, so use them for the
+   most important posts; the sitemap brings the rest. **Test live URL** shows what Google sees
+   (title, canonical, whether it can be indexed).
+3. For a few weeks, watch the **Pages** report for 404s, "Duplicate" and "Alternate page"
+   warnings.
+
+**Checking rankings:** **Performance > Search results**, filtered by page: the searches each post
+appears for, clicks, impressions, click rate and average position (2 to 3 days behind). Compare 28
+days before and after a change. A quick check: search `site:blogs.antaryogfoundation.in <topic>` in
+a private window. Paid tools (Ahrefs, Semrush, SE Ranking) can track chosen keywords daily.
+Bing Webmaster Tools can import the Search Console setup.
+
+**The 37 FPJ posts are different**: they keep FPJ's canonical on purpose (decided 29 Nov 2026,
+for those 37 only), so Google indexes FPJ's article and shows little or no data for the AY copy;
+requesting indexing for them does little. Every other post, including all 146 talks, must have its
+own address as canonical.
+
+### YouTube: link each video to its blog
+
+Each blog cites its talk's YouTube video (under "Watch the Discourse" / "प्रवचन देखें"). Adding
+the blog's link to the video's description makes the link go both ways: the video then points
+to the written version, which tells Google the two belong together (the same author, the same
+teaching), and sends viewers to the blog.
+
+When a wave is published, for each talk in `wave-NN.txt` (its last column is the video), in
+**YouTube Studio > Content** open the video, then **Details**, and add these lines near the top of
+the description (above "Show more"), with the slugs from the manifest:
+
+```
+Read this discourse as an article:
+English: https://blogs.antaryogfoundation.in/<english-slug>/
+हिंदी: https://blogs.antaryogfoundation.in/hi/<english-slug>-hi/
+```
+
+- Open both links once to check them before saving.
+- Keep the rest of the description as it is.
+- Add the links only once the posts are published (a link to a Pending post gives a 404).
+- Optionally, pin a comment on the video with the same links.
+
+The manifests are rewritten without rebuilding the zips by
+`python3 tools/make_wave_zips.py --manifests-only`.
 
 ## Hindi URLs: /hi/<english-slug>
 
@@ -328,7 +394,7 @@ existing talks), so they can be published one at a time.
 | 7 | **Newsletter plugin is active on live**: publishing 146 posts may send 146 emails if it mails new posts | Check its automatic new-post emails; turn them off for the launch, send one announcement instead. Same for any auto-share to social media |
 | 8 | **Hindi and English versions** | Polylang adds hreflang links between them; check one pair, and that the sitemap lists both languages |
 | 9 | **Image sizes**: hero and inline images are about 250 KB each | Let WordPress make smaller sizes (it does); consider WebP or compression for page speed |
-| 10 | **Sitemap and Search Console** | Submit the sitemap after launch; watch Coverage for 404s and duplicate warnings for a few weeks |
+| 10 | **Sitemap and Search Console** | The sitemap updates itself; submit it once and watch the Pages report (see "After publishing a wave") |
 | 11 | **New category pages** with only a few posts | Fine to start; add a short description to each category |
 
 ## Open questions
@@ -336,5 +402,5 @@ existing talks), so they can be published one at a time.
 - What are the upload limits on staging and live (Tools > Site Health > Info > Server), and can
   they be raised to 16 MB?
 - Is Hindi going on the live site now (Polylang), or English first?
-- Which SEO plugin stays: Yoast or SureRank?
+- Which SEO plugin stays: Yoast or SureRank? (On 29 Nov 2026 live runs SureRank only; Yoast is inactive.)
 - How is staging pushed to live (host tool, migration plugin, other)?
