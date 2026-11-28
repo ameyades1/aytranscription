@@ -1,7 +1,9 @@
 # WordPress publication plan: staging first, then blogs.antaryogfoundation.in
 
 Checked 26 Nov 2026 against the Markdown Blog Importer 3.0.0 (`wordpress-plugin/smd-importer/`), the
-zips from `tools/make_post_zip.py` and the live site.
+zips from `tools/make_post_zip.py` and the live site. **Updated 28 Nov 2026 for importer 3.3.0:**
+one zip per publishing wave, imported with a single upload, text diagrams, and the PHP upload
+limit check (see "Uploading a wave" and "PHP upload limit").
 
 ## What the live site has now
 
@@ -13,8 +15,15 @@ zips from `tools/make_post_zip.py` and the live site.
 
 ## Does the importer need changes?
 
-One change was made (version 3.1.0, 26 Nov 2026): links to posts not published yet are hidden
-when a page is shown (see "Publishing in waves of 5"). Otherwise it was already built for this:
+Changes made since 3.0.0:
+
+| Version | Date | Change |
+|---|---|---|
+| 3.1.0 | 26 Nov 2026 | Links to posts not published yet are hidden when a page is shown (see "Publishing in waves of 5") |
+| 3.2.0 | 28 Nov 2026 | **Text diagrams**: 60 talks have a small diagram, imported as native, editable blocks (Group, Columns, Column) with `ay-*` classes; the plugin prints their styles on posts that have one |
+| 3.3.0 | 28 Nov 2026 | **Several talks per zip**: one zip per publishing wave, one folder per talk, imported with **one upload**; each talk uses only its own images; a failing talk does not stop the others; a too-large upload says which PHP limit stopped it |
+
+Otherwise it was already built for this:
 
 - Posts are created as **Pending Review**, never published.
 - Links between posts are written **site-relative** (`/slug/`, `/hi/slug/`), so they are correct
@@ -35,8 +44,8 @@ Points to settle, none of them code:
 
 ## Using the importer
 
-**What it does with one talk's zip** (built by `tools/make_post_zip.py`: `en.md`, `hi.md` and the
-images in `assets/`):
+**What it does with each talk** (in a wave zip from `tools/make_wave_zips.py`, or one talk's zip
+from `tools/make_post_zip.py`: `en.md`, `hi.md` and the images in `assets/`):
 
 1. Checks everything first (front matter, slugs, images, languages); if anything is wrong, nothing
    is created and the message says why.
@@ -49,30 +58,100 @@ images in `assets/`):
 
 **One-time setup on each site (staging, later live):**
 
-1. Plugins > Add New > Upload Plugin: `markdown-blog-importer-3.1.0.zip`
-   (`wordpress-plugin/build_zip.sh`), and activate it.
-2. Polylang with English and Hindi, for Hindi posts (as `~/wordpress/setup_polylang.sh` did locally).
-3. One SEO plugin active (Yoast or SureRank).
-4. If SureRank stays: turn off its automatic image titles (one `wp eval` line in the plugin README).
-5. Language switch position: bottom of Tools > Markdown Blog Importer.
+1. Plugins > Add New > Upload Plugin: `markdown-blog-importer-3.3.0.zip`
+   (`wordpress-plugin/build_zip.sh`), and activate it. Over an older version, choose "Replace current
+   with uploaded".
+2. Check the PHP upload limit (next section): it must allow at least 5 MB.
+3. Polylang with English and Hindi, for Hindi posts (as `~/wordpress/setup_polylang.sh` did locally).
+4. One SEO plugin active (Yoast or SureRank).
+5. If SureRank stays: turn off its automatic image titles (one `wp eval` line in the plugin README).
+6. Language switch position: bottom of Tools > Markdown Blog Importer.
 
-**One talk per import (decided).** Each import takes one zip, that is one talk in both languages.
+## PHP upload limit
 
-| Way | Per run | Several talks |
+Many hosts allow uploads of only **2 MB** (PHP's default). A wave zip is 2.6 to 3.8 MB, so with a
+2 MB limit the upload fails. Importer 3.3.0 then says: *"The file is larger than this server accepts
+(PHP upload_max_filesize 2M, post_max_size 8M) ..."*. Two PHP settings matter:
+
+| Setting | What it limits | Needed |
 |---|---|---|
-| Upload page (Tools > Markdown Blog Importer) | 1 zip | Upload the zips one after another |
-| WP-CLI: `wp smd import <file.zip> --user=<admin>` | 1 zip | A shell loop runs them all unattended |
+| `upload_max_filesize` | one uploaded file | at least **8M** (5M is the minimum) |
+| `post_max_size` | the whole form, file included | at least **8M**, and not smaller than `upload_max_filesize` |
 
-Build all the zips, then import them with WP-CLI:
+**1. Check the current limits** (needs an administrator):
+
+- **Tools > Site Health > Info > Server**: read "Upload max filesize" and "PHP post max size".
+- Or **Media > Add New Media File**: the page shows "Maximum upload file size: N MB" (the smaller
+  of the two).
+
+If both are 8 MB or more, nothing needs to change.
+
+**2. Raise them**, using the first way that the host supports. After each attempt, check again as in
+step 1; the change can take a few minutes, and some hosts need PHP restarted from the control panel.
+
+| # | Where | What to set |
+|---|---|---|
+| a | **Host control panel** (cPanel "MultiPHP INI Editor" or "Select PHP Version > Options"; Hostinger "PHP Configuration"; Plesk "PHP Settings") | `upload_max_filesize` 16M and `post_max_size` 16M. Easiest and safest; use this when it exists. |
+| b | **`.user.ini`** in the WordPress folder (beside `wp-config.php`), via the host's File Manager or SFTP; for PHP run as FPM or CGI | two lines: `upload_max_filesize = 16M` and `post_max_size = 16M`. Takes effect within about 5 minutes. |
+| c | **`.htaccess`** in the WordPress folder, only on Apache with mod_php (if the site shows an error 500 afterwards, remove the lines at once) | `php_value upload_max_filesize 16M` and `php_value post_max_size 16M` |
+| d | **Ask the host's support** | "Please set upload_max_filesize and post_max_size to 16M for this site." |
+
+Setting them in `wp-config.php` with `ini_set` does **not** work: PHP reads upload limits before
+WordPress starts.
+
+**3. Test** with the smallest zip, `wave-30.zip` (0.5 MB, one talk), then `wave-01.zip`. If the limit
+cannot be raised, the zips can be built smaller (fewer talks each); ask for that.
+
+**On staging and live both:** staging is a separate site with its own PHP settings; check and
+raise the limit on each.
+
+## Uploading a wave
+
+**Build the zips** (already built 28 Nov 2026, in `Downloads\wave_zips\`):
 
 ```
-for t in $(ls output/*/blog/seo.json | cut -d/ -f2); do python3 tools/make_post_zip.py "$t" zips/; done
-for z in zips/*.zip; do wp smd import "$z" --user=<admin>; done
+python3 tools/make_wave_zips.py                 # all 30 waves
+python3 tools/make_wave_zips.py --waves 3-5     # some waves
 ```
 
-Each run prints `<ID> <lang> <slug>` for the posts it created; a zip that fails its checks is
-skipped and the loop goes on. WP-CLI needs command-line (SSH) access to the server and WP-CLI
-installed by the host; without it, use the upload page.
+This writes `wave-01.zip` to `wave-30.zip` (146 talks, 5 per wave, 2.6 to 3.8 MB each) and, beside
+each, `wave-NN.txt` listing its talk folders with their English and Hindi slugs. Inside a zip, each
+talk has its own folder in publishing order (`011_gita_escape_cycle_of_rebirth/en.md`, `hi.md`,
+`assets/...`). A talk that fails `tools/verify_seo_fix.py` is left out and listed; on 28 Nov none was.
+
+**Upload one wave:**
+
+1. **Tools > Markdown Blog Importer**.
+2. In the **Markdown** field choose `wave-NN.zip`. Leave Images and "Translation of" empty (they
+   apply to single-talk uploads only).
+3. Leave **update** unticked for a first import. Click **Import**. A wave takes about 20 seconds.
+4. The result lists every talk with its post IDs, and **Edit post / Preview** links for each of
+   the 10 posts (English and Hindi). All are **Pending Review**.
+
+**If a talk fails**, it is shown as `FAILED <folder>: <reason>` and the other talks are still
+imported. Fix the cause, tick **update** and upload the same zip again: the talks already imported
+are updated (only while Pending or Draft), not duplicated, and their images are reused.
+
+**Order:** upload all 30 waves in order before publishing any (step 6 of Steps below); publishing
+then happens wave by wave.
+
+**Tested on the local WordPress (28 Nov 2026):**
+
+| Test | Result |
+|---|---|
+| Wave 3 by WP-CLI | 5 talks, 10 posts, translations linked, about 13 seconds |
+| Wave 4 through the **upload page** in wp-admin | Imported in about 18 seconds; Edit / Preview links for every post |
+| Each talk's own images | Every hero checked byte for byte against the repo: all match |
+| Same zip again, update not ticked | Every talk refused with its reason; no duplicate posts |
+| Same zip again, update ticked | Same post IDs updated; no duplicate images |
+| A zip with one broken talk | That talk reported FAILED with its reason; the other imported |
+| Single-talk zips (the old way) | Still import as before |
+| Upload larger than the PHP limit (2 MB) | Clear message naming both limits |
+| Diagram in the block editor | All 60 blocks of the post valid; a diagram word edited and saved |
+| All four diagram types (compare, combine, triad, steps) | Native blocks, rendered as on the GitHub pages, on desktop and mobile |
+
+**WP-CLI** (only with SSH access; not available on our host): `wp smd import wave-NN.zip --user=<admin>`
+imports the same zips.
 
 **Good to know:**
 
@@ -86,11 +165,12 @@ installed by the host; without it, use the upload page.
 1. **Back up live** (database and uploads).
 2. **Refresh staging** from live, so slugs and media match.
 3. **On staging**: decide points 1, 2 and 4; set up Polylang if chosen; turn off SureRank image titles if needed.
-4. **Install** the importer zip (`wordpress-plugin/build_zip.sh`) on staging.
-5. **Pilot**: import 2 or 3 talks; check layout, images, video, Also read boxes, language switch,
+4. **Install** importer 3.3.0 on staging, and **check the PHP upload limit** (raise it to 16 MB if
+   it is below 8 MB; see "PHP upload limit").
+5. **Pilot**: upload `wave-01.zip` (5 talks); check layout, the diagrams, images, video, Also read boxes, language switch,
    SEO panel, categories and links, on desktop and mobile.
-6. **Import all the rest** as Pending (`wp smd import <zip> --user=<admin>`, or the upload page),
-   before anything is published. Reviewers then review and edit them on staging; posts are never
+6. **Import all the rest** as Pending: upload `wave-02.zip` to `wave-30.zip` in order on the upload
+   page (about 30 uploads), before anything is published. Reviewers then review and edit them on staging; posts are never
    re-imported after that.
 7. **Push staging to live** with the domain rewrite, with all posts still Pending; check a few posts'
    image and link addresses on live.
@@ -253,6 +333,8 @@ existing talks), so they can be published one at a time.
 
 ## Open questions
 
+- What are the upload limits on staging and live (Tools > Site Health > Info > Server), and can
+  they be raised to 16 MB?
 - Is Hindi going on the live site now (Polylang), or English first?
 - Which SEO plugin stays: Yoast or SureRank?
 - How is staging pushed to live (host tool, migration plugin, other)?
