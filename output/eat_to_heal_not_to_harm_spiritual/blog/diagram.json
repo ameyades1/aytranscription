@@ -1,0 +1,26 @@
+{
+ "type": "compare",
+ "section": {"hi": "हिंसा की सच्ची परिभाषा", "en": "What Violence Really Means"},
+ "title": {"hi": "क्या हिंसा है और क्या नहीं", "en": "What Counts as Violence"},
+ "columns": [
+  {
+   "label": {"hi": "हिंसा नहीं", "en": "Not violence"},
+   "note": {"hi": "दर्द नगण्य, और जो वापस बढ़ जाता है", "en": "almost no pain, and it grows back"},
+   "items": [
+    {"hi": "नाखून काटना", "en": "trimming a nail"},
+    {"hi": "बाल अर्पण करना", "en": "offering your hair"},
+    {"hi": "पसीना देना या फेंकना", "en": "giving away or throwing away sweat"}
+   ]
+  },
+  {
+   "label": {"hi": "हिंसा", "en": "Violence"},
+   "note": {"hi": "जो फिर कभी नहीं लौटता", "en": "what never comes back"},
+   "items": [
+    {"hi": "उँगली काटना", "en": "cutting off a finger"},
+    {"hi": "कोई अंग तोड़ देना", "en": "breaking off a limb"},
+    {"hi": "किसी को मार देना", "en": "killing a being"}
+   ]
+  }
+ ],
+ "footer": {"hi": "शाकाहार में पौधे का केवल वह भाग लिया जाता है जो फिर से उग आता है।", "en": "A vegetarian diet takes only the part of a plant that grows back."}
+}
