@@ -8,14 +8,14 @@
 | Chapters reviewed | 35 |
 | Transcript words (all sessions) | 104218 |
 | Source words used by written chapters | 99198 |
-| Chapter words | 93593 |
-| Chapter words as % of source | 94.3% over 35 chapters with a stretch record (target 70-95%) |
+| Chapter words | 94202 |
+| Chapter words as % of source | 95.0% over 35 chapters with a stretch record (target 70-95%) |
 | Chapters without a stretch record | none |
 | Transcript words in no chapter | 5558 |
 | Review corrections applied | completeness 19, faithfulness 85, verses 15, language 301, format 41 |
 | Review items left for a human | 27 |
-| Speaker's Urdu/Persian word uses kept | 864 of 1319 |
-| Chapters with flags | 35 |
+| Register words left (Rule 1, Rule 3, names) | 15 |
+| Chapters with flags | 31 |
 
 Verse check: total 91, correct 71, corrected 12, check 8, supplied_not_recited 16.
 
@@ -23,41 +23,41 @@ Verse check: total 91, correct 71, corrected 12, check 8, supplied_not_recited 1
 
 | # | Title | Source words | Draft | Final | % of source | Review changed | Corrections (C/F/V/L/Fm) | Pending | Sections | Verses | Flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | अध्याय १: ज्ञान ही मुक्ति का द्वार | 1975 | 2127 | 2139 | 108.3% | 1.7% of words | 1/3/0/16/0 | 1 | 8 | 5 | length 108.3% (target 70-95%); Urdu/Persian added (not in source): बिजनेस, रास्ता; 1 review items for a human |
-| 2 | अध्याय २: दुःख के प्रकार और साक्षी भाव | 3581 | 3446 | 3449 | 96.3% | 1.5% of words | 0/3/0/23/3 | 0 | 8 | 1 | length 96.3% (target 70-95%); Urdu/Persian added (not in source): आसान, ट्रॉफी, फ्लैट; speaker's Urdu/Persian kept 24 of 52 |
-| 3 | अध्याय ३: धर्मक्षेत्र और कुरुक्षेत्र | 1325 | 1260 | 1267 | 95.6% | 0.9% of words | 0/1/0/2/0 | 0 | 7 | 1 | length 95.6% (target 70-95%); Urdu/Persian added (not in source): इज |
-| 4 | अध्याय ४: युधिष्ठिर का शोक और आत्मग्लानि | 2409 | 1998 | 1981 | 82.2% | 3.2% of words | 0/1/0/1/0 | 0 | 8 | 1 | stretch boundaries matched only roughly; 10 तू/तुम outside quotes; speaker's Urdu/Persian kept 5 of 15 |
-| 5 | अध्याय ५: कथा के पात्र और उनके अर्थ | 3119 | 2997 | 2982 | 95.6% | 1.2% of words | 0/3/0/13/0 | 0 | 8 | 0 | length 95.6% (target 70-95%); 8 तू/तुम outside quotes |
-| 6 | अध्याय ६: जीवन का धर्मयुद्ध | 3532 | 3493 | 3474 | 98.4% | 0.8% of words | 0/3/0/10/1 | 0 | 7 | 8 | length 98.4% (target 70-95%); 15 तू/तुम outside quotes; Urdu/Persian added (not in source): आसान, कर्ज, रास्ता |
-| 7 | अध्याय ७: प्रारब्ध से संधि या पुरुषार्थ से युद्ध | 2215 | 2160 | 2152 | 97.2% | 1.6% of words | 1/4/2/6/0 | 1 | 7 | 1 | length 97.2% (target 70-95%); 6 तू/तुम outside quotes; Urdu/Persian added (not in source): अंग्रेजी, इज; 1 review items for a human |
-| 8 | अध्याय ८: ऋणानुबंध और धर्म की रक्षा हेतु शक्ति | 1482 | 1320 | 1317 | 88.9% | 1.1% of words | 1/1/0/5/0 | 0 | 7 | 0 | 1 तू/तुम outside quotes; Urdu/Persian added (not in source): दवा, हजार |
-| 9 | अध्याय ९: अश्मा गीता की सीख और संकल्प का समय | 3720 | 3651 | 3596 | 96.7% | 1.9% of words | 1/6/1/5/1 | 0 | 8 | 0 | length 96.7% (target 70-95%); 5 तू/तुम outside quotes; Urdu/Persian added (not in source): फ्राइडे, यानी |
-| 10 | अध्याय १०: सच्चा गुरु, सच्चा प्रश्न | 2708 | 2656 | 2614 | 96.5% | 2.1% of words | 1/3/1/8/0 | 4 | 8 | 6 | length 96.5% (target 70-95%); 1 तू/तुम outside quotes; 4 review items for a human |
-| 11 | अध्याय ११: जन्म के साथ सुख-दुःख | 2536 | 2226 | 2246 | 88.6% | 1.5% of words | 1/3/2/1/3 | 0 | 7 | 3 | Urdu/Persian added (not in source): मजा |
-| 12 | अध्याय १२: पवन और बादल | 4822 | 4813 | 4697 | 97.4% | 3.2% of words | 1/2/0/3/1 | 0 | 8 | 2 | length 97.4% (target 70-95%); Urdu/Persian added (not in source): इजराइल, डॉल्फिन, फीता, शुरू, सेल्फी |
-| 13 | अध्याय १३: सफलता का अहंकार | 1520 | 1512 | 1521 | 100.1% | 1.0% of words | 1/1/0/5/1 | 0 | 6 | 1 | length 100.1% (target 70-95%) |
-| 14 | अध्याय १४: भोग से पतन और राजदंड | 2929 | 2800 | 2782 | 95.0% | 1.0% of words | 1/2/0/7/1 | 0 | 8 | 1 | 1 तू/तुम outside quotes; Urdu/Persian added (not in source): जरा-सा, जरा-सी, जेल, मजे, हमेशा |
-| 15 | अध्याय १५: युवावस्था का कुमार्ग और बुद्धि की औषधि | 3000 | 2953 | 2923 | 97.4% | 1.8% of words | 0/5/1/6/4 | 2 | 8 | 4 | length 97.4% (target 70-95%); 2 review items for a human |
-| 16 | अध्याय १६: मानसिक दुःख के दो कारण | 3131 | 2814 | 2839 | 90.7% | 1.2% of words | 1/1/1/0/1 | 1 | 7 | 1 | 1 तू/तुम outside quotes; Urdu/Persian added (not in source): चीजें, फिल्में; 1 review items for a human |
-| 17 | अध्याय १७: जरा और मृत्यु रूपी भेड़िये | 4541 | 4217 | 4224 | 93.0% | 2.1% of words | 3/2/1/30/2 | 2 | 8 | 5 | 1 तू/तुम outside quotes; Urdu/Persian added (not in source): अंग्रेजों, तलाक, फिल्म, फिल्मों; 2 review items for a human |
-| 18 | अध्याय १८: जो आए उसे सहना | 3972 | 2982 | 2880 | 72.5% | 3.1% of words | 0/5/0/11/2 | 0 | 8 | 0 | 2 तू/तुम outside quotes; Urdu/Persian added (not in source): फिल्मफेयर; speaker's Urdu/Persian kept 20 of 56 |
-| 19 | अध्याय १९: चित्रकेतु की कथा और दिन का सार | 1401 | 1571 | 1564 | 111.6% | 3.4% of words | 0/6/0/4/0 | 0 | 7 | 0 | length 111.6% (target 70-95%); Urdu/Persian added (not in source): फाइटिंग |
-| 20 | अध्याय २०: आनंद का घर और यह परदेस | 2244 | 2263 | 2263 | 100.8% | 0.1% of words | 0/1/0/1/0 | 1 | 8 | 0 | length 100.8% (target 70-95%); Urdu/Persian added (not in source): यानी, वीजा; 1 review items for a human |
-| 21 | अध्याय २१: प्रारब्ध का विधान | 4244 | 4146 | 4156 | 97.9% | 0.6% of words | 1/0/0/14/0 | 2 | 8 | 2 | length 97.9% (target 70-95%); Urdu/Persian added (not in source): गुस्से, शुरू; 2 review items for a human |
-| 22 | अध्याय २२: नियति और समय का उलटफेर | 2045 | 2003 | 2001 | 97.8% | 1.5% of words | 0/3/1/5/2 | 1 | 7 | 1 | length 97.8% (target 70-95%); Urdu/Persian added (not in source): अंग्रेजी, परफ्यूम; 1 review items for a human |
-| 23 | अध्याय २३: होनहार | 2468 | 2517 | 2517 | 102.0% | 0.8% of words | 0/1/0/7/0 | 2 | 8 | 3 | length 102.0% (target 70-95%); 2 तू/तुम outside quotes; Urdu/Persian added (not in source): **हजारों, शुरू; 2 review items for a human |
-| 24 | अध्याय २४: भाग्य बदलने के चार सूत्र | 1600 | 1494 | 1485 | 92.8% | 0.6% of words | 0/1/0/3/0 | 0 | 8 | 0 | Urdu/Persian added (not in source): डिजाइनर, विजनरी, विजुअलाइजेशन |
-| 25 | अध्याय २५: मृत्यु का सेतु और प्रबल पुरुषार्थ | 3928 | 3631 | 3616 | 92.1% | 1.1% of words | 0/0/0/25/2 | 1 | 8 | 0 | 5 तू/तुम outside quotes; Urdu/Persian added (not in source): बिल्कुल; 1 review items for a human |
-| 26 | अध्याय २६: आज को श्रेष्ठ बनाओ | 2431 | 2654 | 2602 | 107.0% | 2.6% of words | 0/2/3/5/1 | 0 | 8 | 3 | length 107.0% (target 70-95%); 2 तू/तुम outside quotes; Urdu/Persian added (not in source): फॉर, रिजल्ट्स |
-| 27 | अध्याय २७: असंतोष से अपराध, ज्ञान होते हुए भी पाप | 1902 | 1756 | 1736 | 91.3% | 1.1% of words | 0/2/0/7/0 | 1 | 7 | 3 | 2 तू/तुम outside quotes; Urdu/Persian added (not in source): रास्ता; 1 review items for a human |
-| 28 | अध्याय २८: काल, अदृष्ट और औषध की सीमा | 4131 | 3674 | 3645 | 88.2% | 1.6% of words | 0/1/0/14/1 | 1 | 8 | 1 | 1 तू/तुम outside quotes; 1 review items for a human |
-| 29 | अध्याय २९: नदी के दो लट्ठे | 2714 | 2614 | 2597 | 95.7% | 2.7% of words | 0/4/0/12/2 | 1 | 8 | 1 | length 95.7% (target 70-95%); Urdu/Persian added (not in source): इज, डिजाइन, फॉर, वॉज; 1 review items for a human |
-| 30 | अध्याय ३०: काल की समदृष्टि और पथिकों का साथ | 4471 | 4001 | 4016 | 89.8% | 1.3% of words | 3/1/1/22/2 | 1 | 7 | 2 | Urdu/Persian added (not in source): जरा-सा; 1 review items for a human |
-| 31 | अध्याय ३१: संसार चक्र और शास्त्र पर श्रद्धा | 3406 | 2818 | 2838 | 83.3% | 1.1% of words | 2/3/0/5/4 | 1 | 8 | 3 | Urdu/Persian added (not in source): अंग्रेजी, एकतरफा, चीजों, फैशन, यानी, लेजर; 1 review items for a human |
-| 32 | अध्याय ३२: रोना नहीं, श्राद्ध और यज्ञ | 3070 | 2801 | 2774 | 90.4% | 1.9% of words | 0/5/0/10/4 | 0 | 8 | 0 | 4 तू/तुम outside quotes; Urdu/Persian added (not in source): ऑफ, फिल्मी, फेसबुक, रास्ता |
-| 33 | अध्याय ३३: बीता समय लौटता नहीं | 2024 | 2193 | 2179 | 107.7% | 1.1% of words | 0/5/0/1/0 | 2 | 7 | 8 | length 107.7% (target 70-95%); 2 review items for a human |
-| 34 | अध्याय ३४: गृहस्थ, तीन ऋण और दोषदृष्टि का त्याग | 2870 | 2743 | 2732 | 95.2% | 1.2% of words | 0/1/1/12/3 | 1 | 8 | 2 | length 95.2% (target 70-95%); 5 तू/तुम outside quotes; Urdu/Persian added (not in source): खत्म, चीजें, मजा, यानी, साफ, हजार; 1 review items for a human |
-| 35 | अध्याय ३५: शोक छोड़कर उठो | 1732 | 1785 | 1789 | 103.3% | 0.4% of words | 0/0/0/2/0 | 1 | 8 | 1 | length 103.3% (target 70-95%); 2 तू/तुम outside quotes; 1 review items for a human |
+| 1 | अध्याय १: ज्ञान ही मुक्ति का द्वार | 1975 | 2127 | 2146 | 108.7% | 6.0% of words | 1/3/0/16/0 | 1 | 8 | 5 | length 108.7% (target 70-95%); 1 review items for a human |
+| 2 | अध्याय २: दुःख के प्रकार और साक्षी भाव | 3581 | 3446 | 3390 | 94.7% | 4.0% of words | 0/3/0/23/3 | 0 | 8 | 1 | ok |
+| 3 | अध्याय ३: धर्मक्षेत्र और कुरुक्षेत्र | 1325 | 1260 | 1254 | 94.6% | 5.4% of words | 0/1/0/2/0 | 0 | 7 | 1 | ok |
+| 4 | अध्याय ४: युधिष्ठिर का शोक और आत्मग्लानि | 2409 | 1998 | 1982 | 82.3% | 4.2% of words | 0/1/0/1/0 | 0 | 8 | 1 | stretch boundaries matched only roughly; 10 तू/तुम outside quotes |
+| 5 | अध्याय ५: कथा के पात्र और उनके अर्थ | 3119 | 2997 | 2984 | 95.7% | 2.2% of words | 0/3/0/13/0 | 0 | 8 | 0 | length 95.7% (target 70-95%); 8 तू/तुम outside quotes |
+| 6 | अध्याय ६: जीवन का धर्मयुद्ध | 3532 | 3493 | 3466 | 98.1% | 3.4% of words | 0/3/0/10/1 | 0 | 7 | 8 | length 98.1% (target 70-95%); 14 तू/तुम outside quotes |
+| 7 | अध्याय ७: प्रारब्ध से संधि या पुरुषार्थ से युद्ध | 2215 | 2160 | 2133 | 96.3% | 4.7% of words | 1/4/2/6/0 | 1 | 7 | 1 | length 96.3% (target 70-95%); 6 तू/तुम outside quotes; register: R1 1; 1 review items for a human |
+| 8 | अध्याय ८: ऋणानुबंध और धर्म की रक्षा हेतु शक्ति | 1482 | 1320 | 1310 | 88.4% | 5.6% of words | 1/1/0/5/0 | 0 | 7 | 0 | 1 तू/तुम outside quotes |
+| 9 | अध्याय ९: अश्मा गीता की सीख और संकल्प का समय | 3720 | 3651 | 3587 | 96.4% | 4.3% of words | 1/6/1/5/1 | 0 | 8 | 0 | length 96.4% (target 70-95%); 5 तू/तुम outside quotes; register: R1 1 |
+| 10 | अध्याय १०: सच्चा गुरु, सच्चा प्रश्न | 2708 | 2656 | 2634 | 97.3% | 5.7% of words | 1/3/1/8/0 | 4 | 8 | 6 | length 97.3% (target 70-95%); 1 तू/तुम outside quotes; 4 review items for a human |
+| 11 | अध्याय ११: जन्म के साथ सुख-दुःख | 2536 | 2226 | 2253 | 88.8% | 3.9% of words | 1/3/2/1/3 | 0 | 7 | 3 | ok |
+| 12 | अध्याय १२: पवन और बादल | 4822 | 4813 | 4721 | 97.9% | 5.6% of words | 1/2/0/3/1 | 0 | 8 | 2 | length 97.9% (target 70-95%); 1 तू/तुम outside quotes; register: R1 1 |
+| 13 | अध्याय १३: सफलता का अहंकार | 1520 | 1512 | 1526 | 100.4% | 1.8% of words | 1/1/0/5/1 | 0 | 6 | 1 | length 100.4% (target 70-95%); register: R1 1 |
+| 14 | अध्याय १४: भोग से पतन और राजदंड | 2929 | 2800 | 2799 | 95.6% | 2.9% of words | 1/2/0/7/1 | 0 | 8 | 3 | length 95.6% (target 70-95%); 1 तू/तुम outside quotes; register: R1 2 |
+| 15 | अध्याय १५: युवावस्था का कुमार्ग और बुद्धि की औषधि | 3000 | 2953 | 2920 | 97.3% | 4.9% of words | 0/5/1/6/4 | 2 | 8 | 4 | length 97.3% (target 70-95%); register: R1 1, Names 1; 2 review items for a human |
+| 16 | अध्याय १६: मानसिक दुःख के दो कारण | 3131 | 2814 | 2854 | 91.2% | 2.9% of words | 1/1/1/0/1 | 1 | 7 | 2 | 1 तू/तुम outside quotes; register: R1 1; 1 review items for a human |
+| 17 | अध्याय १७: जरा और मृत्यु रूपी भेड़िये | 4541 | 4217 | 4210 | 92.7% | 2.7% of words | 3/2/1/30/2 | 2 | 8 | 5 | 1 तू/तुम outside quotes; register: R1 1; 2 review items for a human |
+| 18 | अध्याय १८: जो आए उसे सहना | 3972 | 2982 | 2894 | 72.9% | 5.2% of words | 0/5/0/11/2 | 0 | 8 | 1 | 2 तू/तुम outside quotes; register: Names 1 |
+| 19 | अध्याय १९: चित्रकेतु की कथा और दिन का सार | 1401 | 1571 | 1563 | 111.6% | 5.0% of words | 0/6/0/4/0 | 0 | 7 | 0 | length 111.6% (target 70-95%) |
+| 20 | अध्याय २०: आनंद का घर और यह परदेस | 2244 | 2263 | 2310 | 102.9% | 6.8% of words | 0/1/0/1/0 | 1 | 8 | 1 | length 102.9% (target 70-95%); 1 review items for a human |
+| 21 | अध्याय २१: प्रारब्ध का विधान | 4244 | 4146 | 4165 | 98.1% | 2.9% of words | 1/0/0/14/0 | 2 | 8 | 2 | length 98.1% (target 70-95%); register: R1 2; 2 review items for a human |
+| 22 | अध्याय २२: नियति और समय का उलटफेर | 2045 | 2003 | 2043 | 99.9% | 4.3% of words | 0/3/1/5/2 | 1 | 7 | 3 | length 99.9% (target 70-95%); 1 review items for a human |
+| 23 | अध्याय २३: होनहार | 2468 | 2517 | 2513 | 101.8% | 2.2% of words | 0/1/0/7/0 | 2 | 8 | 3 | length 101.8% (target 70-95%); 2 तू/तुम outside quotes; 2 review items for a human |
+| 24 | अध्याय २४: भाग्य बदलने के चार सूत्र | 1600 | 1494 | 1485 | 92.8% | 2.9% of words | 0/1/0/3/0 | 0 | 8 | 0 | ok |
+| 25 | अध्याय २५: मृत्यु का सेतु और प्रबल पुरुषार्थ | 3928 | 3631 | 3639 | 92.6% | 3.8% of words | 0/0/0/25/2 | 1 | 8 | 0 | 5 तू/तुम outside quotes; 1 review items for a human |
+| 26 | अध्याय २६: आज को श्रेष्ठ बनाओ | 2431 | 2654 | 2634 | 108.4% | 6.8% of words | 0/2/3/5/1 | 0 | 8 | 4 | length 108.4% (target 70-95%); 2 तू/तुम outside quotes |
+| 27 | अध्याय २७: असंतोष से अपराध, ज्ञान होते हुए भी पाप | 1902 | 1756 | 1744 | 91.7% | 5.0% of words | 0/2/0/7/0 | 1 | 7 | 4 | 2 तू/तुम outside quotes; 1 review items for a human |
+| 28 | अध्याय २८: काल, अदृष्ट और औषध की सीमा | 4131 | 3674 | 3716 | 90.0% | 5.0% of words | 0/1/0/14/1 | 1 | 8 | 4 | 1 तू/तुम outside quotes; 1 review items for a human |
+| 29 | अध्याय २९: नदी के दो लट्ठे | 2714 | 2614 | 2621 | 96.6% | 5.2% of words | 0/4/0/12/2 | 1 | 8 | 1 | length 96.6% (target 70-95%); 1 review items for a human |
+| 30 | अध्याय ३०: काल की समदृष्टि और पथिकों का साथ | 4471 | 4001 | 4112 | 92.0% | 3.4% of words | 3/1/1/22/2 | 1 | 7 | 6 | register: R1 2; 1 review items for a human |
+| 31 | अध्याय ३१: संसार चक्र और शास्त्र पर श्रद्धा | 3406 | 2818 | 2882 | 84.6% | 3.5% of words | 2/3/0/5/4 | 1 | 8 | 5 | 1 review items for a human |
+| 32 | अध्याय ३२: रोना नहीं, श्राद्ध और यज्ञ | 3070 | 2801 | 2860 | 93.2% | 8.7% of words | 0/5/0/10/4 | 0 | 8 | 4 | 4 तू/तुम outside quotes |
+| 33 | अध्याय ३३: बीता समय लौटता नहीं | 2024 | 2193 | 2183 | 107.9% | 3.7% of words | 0/5/0/1/0 | 2 | 7 | 8 | length 107.9% (target 70-95%); 2 review items for a human |
+| 34 | अध्याय ३४: गृहस्थ, तीन ऋण और दोषदृष्टि का त्याग | 2870 | 2743 | 2810 | 97.9% | 6.3% of words | 0/1/1/12/3 | 1 | 8 | 6 | length 97.9% (target 70-95%); 1 review items for a human |
+| 35 | अध्याय ३५: शोक छोड़कर उठो | 1732 | 1785 | 1859 | 107.3% | 3.9% of words | 0/0/0/2/0 | 1 | 8 | 4 | length 107.3% (target 70-95%); 1 तू/तुम outside quotes; 1 review items for a human |
 
 Columns: *Source words* is the transcript stretch the chapter was written from (stretch/NN.json); *Draft* is before review, *Final* after; *Review changed* is the share of words the review altered (full diff in reports/changes/NN_review.diff); corrections are Completeness / Faithfulness / Verses / Language / Format, from reviews/NN_review.json.
 

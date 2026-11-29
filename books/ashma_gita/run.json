@@ -1006,5 +1006,237 @@
    "raw": "1a8d8b72c6802006",
    "text_clean": "8300017e9314d411"
   }
+ },
+ {
+  "step": "readable",
+  "args": "",
+  "time": "2026-11-29T01:48:52+0530",
+  "settings": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "jobs": "5",
+   "limit_wait": "1800",
+   "max_tries": "2",
+   "clean": "",
+   "allowed_tools": "Read Write Edit Bash(wc:*) Bash(grep:*) Bash(ls:*)",
+   "permission_mode": "acceptEdits"
+  },
+  "versions": {
+   "claude_cli": "2.1.332 (Claude Code)",
+   "python": "3.12.3",
+   "chrome": "Google Chrome 155.0.8059.84",
+   "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+   "font": {
+    "file": "/home/ameya/.local/share/fonts/NotoSerifDevanagari.ttf",
+    "sha": "1191e07bfeb062d8"
+   }
+  },
+  "repo": {
+   "commit": "946a3fc195ae6314252c5994febec2fce5da44a1",
+   "pipeline_uncommitted": false
+  },
+  "pipeline_files": {
+   "tools/prompts/book/01_clean_transcript.txt": "ba5fde8ccedcbe98",
+   "tools/prompts/book/02_digest_part.txt": "6ff0ec92ffc9d5b7",
+   "tools/prompts/book/03_book_plan.txt": "62bdb0accd986ac7",
+   "tools/prompts/book/04_write_chapter.txt": "77cc57b991d6e46b",
+   "tools/prompts/book/05_review_chapter.txt": "fd92600612c2cefd",
+   "tools/prompts/book/06_verify_verses.txt": "0664275e74750f05",
+   "tools/prompts/book/07_assign_boundary.txt": "3db1dc7f6224ca85",
+   "tools/prompts/book/07_assign_repeated.txt": "5639583d4322a38a",
+   "tools/prompts/book/07_back_matter.txt": "83f1145caf220fe0",
+   "tools/prompts/book/07_edit_chapter.txt": "fb634f2e9250bae8",
+   "tools/prompts/book/07_front_matter.txt": "167100c79b41974b",
+   "tools/prompts/book/08_readability.txt": "175fa5dd8dcba696",
+   "tools/prompts/book/09_register.txt": "50cfc72fb9b821ff",
+   "tools/prompts/book/README.md": "681af6f21b657ff1",
+   "tools/book/book.sh": "24cce051959dd615",
+   "tools/book/book_report.py": "429967dbccdf4fce",
+   "tools/book/build_pdf.py": "ad44a668e78c0243",
+   "tools/book/docx_to_text.py": "9aada42138e223f6",
+   "tools/book/edit_plan.py": "4bf5e77a2bc4ccbd",
+   "tools/book/strip_bold.py": "e80e5ca42d820e6b",
+   ".claude/skills/book/SKILL.md": "e1d59f27ae832163"
+  },
+  "inputs": {
+   "book.json": "5abda4a197fa2343",
+   "transcript": "4dafee03988935fe",
+   "raw": "1a8d8b72c6802006",
+   "text_clean": "8300017e9314d411"
+  }
+ },
+ {
+  "step": "register",
+  "args": "",
+  "time": "2026-11-29T02:58:22+0530",
+  "settings": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "jobs": "5",
+   "limit_wait": "1800",
+   "max_tries": "2",
+   "clean": "",
+   "allowed_tools": "Read Write Edit Bash(wc:*) Bash(grep:*) Bash(ls:*)",
+   "permission_mode": "acceptEdits"
+  },
+  "versions": {
+   "claude_cli": "2.1.332 (Claude Code)",
+   "python": "3.12.3",
+   "chrome": "Google Chrome 155.0.8059.84",
+   "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+   "font": {
+    "file": "/home/ameya/.local/share/fonts/NotoSerifDevanagari.ttf",
+    "sha": "1191e07bfeb062d8"
+   }
+  },
+  "repo": {
+   "commit": "946a3fc195ae6314252c5994febec2fce5da44a1",
+   "pipeline_uncommitted": false
+  },
+  "pipeline_files": {
+   "tools/prompts/book/01_clean_transcript.txt": "ba5fde8ccedcbe98",
+   "tools/prompts/book/02_digest_part.txt": "6ff0ec92ffc9d5b7",
+   "tools/prompts/book/03_book_plan.txt": "62bdb0accd986ac7",
+   "tools/prompts/book/04_write_chapter.txt": "77cc57b991d6e46b",
+   "tools/prompts/book/05_review_chapter.txt": "fd92600612c2cefd",
+   "tools/prompts/book/06_verify_verses.txt": "0664275e74750f05",
+   "tools/prompts/book/07_assign_boundary.txt": "3db1dc7f6224ca85",
+   "tools/prompts/book/07_assign_repeated.txt": "5639583d4322a38a",
+   "tools/prompts/book/07_back_matter.txt": "83f1145caf220fe0",
+   "tools/prompts/book/07_edit_chapter.txt": "fb634f2e9250bae8",
+   "tools/prompts/book/07_front_matter.txt": "167100c79b41974b",
+   "tools/prompts/book/08_readability.txt": "175fa5dd8dcba696",
+   "tools/prompts/book/09_register.txt": "50cfc72fb9b821ff",
+   "tools/prompts/book/README.md": "681af6f21b657ff1",
+   "tools/book/book.sh": "24cce051959dd615",
+   "tools/book/book_report.py": "429967dbccdf4fce",
+   "tools/book/build_pdf.py": "ad44a668e78c0243",
+   "tools/book/docx_to_text.py": "9aada42138e223f6",
+   "tools/book/edit_plan.py": "4bf5e77a2bc4ccbd",
+   "tools/book/strip_bold.py": "e80e5ca42d820e6b",
+   ".claude/skills/book/SKILL.md": "e1d59f27ae832163"
+  },
+  "inputs": {
+   "book.json": "5abda4a197fa2343",
+   "transcript": "4dafee03988935fe",
+   "raw": "1a8d8b72c6802006",
+   "text_clean": "8300017e9314d411"
+  }
+ },
+ {
+  "step": "report",
+  "args": "",
+  "time": "2026-11-29T07:32:27+0530",
+  "settings": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "jobs": "5",
+   "limit_wait": "1800",
+   "max_tries": "2",
+   "clean": "",
+   "allowed_tools": "Read Write Edit Bash(wc:*) Bash(grep:*) Bash(ls:*)",
+   "permission_mode": "acceptEdits"
+  },
+  "versions": {
+   "claude_cli": "2.1.332 (Claude Code)",
+   "python": "3.12.3",
+   "chrome": "Google Chrome 155.0.8059.84",
+   "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+   "font": {
+    "file": "/home/ameya/.local/share/fonts/NotoSerifDevanagari.ttf",
+    "sha": "1191e07bfeb062d8"
+   }
+  },
+  "repo": {
+   "commit": "946a3fc195ae6314252c5994febec2fce5da44a1",
+   "pipeline_uncommitted": false
+  },
+  "pipeline_files": {
+   "tools/prompts/book/01_clean_transcript.txt": "ba5fde8ccedcbe98",
+   "tools/prompts/book/02_digest_part.txt": "6ff0ec92ffc9d5b7",
+   "tools/prompts/book/03_book_plan.txt": "62bdb0accd986ac7",
+   "tools/prompts/book/04_write_chapter.txt": "77cc57b991d6e46b",
+   "tools/prompts/book/05_review_chapter.txt": "fd92600612c2cefd",
+   "tools/prompts/book/06_verify_verses.txt": "0664275e74750f05",
+   "tools/prompts/book/07_assign_boundary.txt": "3db1dc7f6224ca85",
+   "tools/prompts/book/07_assign_repeated.txt": "5639583d4322a38a",
+   "tools/prompts/book/07_back_matter.txt": "83f1145caf220fe0",
+   "tools/prompts/book/07_edit_chapter.txt": "fb634f2e9250bae8",
+   "tools/prompts/book/07_front_matter.txt": "167100c79b41974b",
+   "tools/prompts/book/08_readability.txt": "175fa5dd8dcba696",
+   "tools/prompts/book/09_register.txt": "50cfc72fb9b821ff",
+   "tools/prompts/book/README.md": "681af6f21b657ff1",
+   "tools/book/book.sh": "24cce051959dd615",
+   "tools/book/book_report.py": "429967dbccdf4fce",
+   "tools/book/build_pdf.py": "ad44a668e78c0243",
+   "tools/book/docx_to_text.py": "9aada42138e223f6",
+   "tools/book/edit_plan.py": "4bf5e77a2bc4ccbd",
+   "tools/book/strip_bold.py": "e80e5ca42d820e6b",
+   ".claude/skills/book/SKILL.md": "e1d59f27ae832163"
+  },
+  "inputs": {
+   "book.json": "5abda4a197fa2343",
+   "transcript": "4dafee03988935fe",
+   "raw": "1a8d8b72c6802006",
+   "text_clean": "8300017e9314d411"
+  }
+ },
+ {
+  "step": "pdf",
+  "args": "",
+  "time": "2026-11-29T07:32:29+0530",
+  "settings": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "jobs": "5",
+   "limit_wait": "1800",
+   "max_tries": "2",
+   "clean": "",
+   "allowed_tools": "Read Write Edit Bash(wc:*) Bash(grep:*) Bash(ls:*)",
+   "permission_mode": "acceptEdits"
+  },
+  "versions": {
+   "claude_cli": "2.1.332 (Claude Code)",
+   "python": "3.12.3",
+   "chrome": "Google Chrome 155.0.8059.84",
+   "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+   "font": {
+    "file": "/home/ameya/.local/share/fonts/NotoSerifDevanagari.ttf",
+    "sha": "1191e07bfeb062d8"
+   }
+  },
+  "repo": {
+   "commit": "946a3fc195ae6314252c5994febec2fce5da44a1",
+   "pipeline_uncommitted": false
+  },
+  "pipeline_files": {
+   "tools/prompts/book/01_clean_transcript.txt": "ba5fde8ccedcbe98",
+   "tools/prompts/book/02_digest_part.txt": "6ff0ec92ffc9d5b7",
+   "tools/prompts/book/03_book_plan.txt": "62bdb0accd986ac7",
+   "tools/prompts/book/04_write_chapter.txt": "77cc57b991d6e46b",
+   "tools/prompts/book/05_review_chapter.txt": "fd92600612c2cefd",
+   "tools/prompts/book/06_verify_verses.txt": "0664275e74750f05",
+   "tools/prompts/book/07_assign_boundary.txt": "3db1dc7f6224ca85",
+   "tools/prompts/book/07_assign_repeated.txt": "5639583d4322a38a",
+   "tools/prompts/book/07_back_matter.txt": "83f1145caf220fe0",
+   "tools/prompts/book/07_edit_chapter.txt": "fb634f2e9250bae8",
+   "tools/prompts/book/07_front_matter.txt": "167100c79b41974b",
+   "tools/prompts/book/08_readability.txt": "175fa5dd8dcba696",
+   "tools/prompts/book/09_register.txt": "50cfc72fb9b821ff",
+   "tools/prompts/book/README.md": "681af6f21b657ff1",
+   "tools/book/book.sh": "24cce051959dd615",
+   "tools/book/book_report.py": "429967dbccdf4fce",
+   "tools/book/build_pdf.py": "ad44a668e78c0243",
+   "tools/book/docx_to_text.py": "9aada42138e223f6",
+   "tools/book/edit_plan.py": "4bf5e77a2bc4ccbd",
+   "tools/book/strip_bold.py": "e80e5ca42d820e6b",
+   ".claude/skills/book/SKILL.md": "e1d59f27ae832163"
+  },
+  "inputs": {
+   "book.json": "5abda4a197fa2343",
+   "transcript": "4dafee03988935fe",
+   "raw": "1a8d8b72c6802006",
+   "text_clean": "8300017e9314d411"
+  }
  }
 ]
