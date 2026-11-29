@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Markdown Blog Importer
  * Description: Import Markdown blog posts with front matter, formatting, images, taxonomy and SEO metadata (written to SureRank, Yoast SEO, Rank Math or All in One SEO, whichever is active), one language or two at a time, linked as translations with Polylang. Creates posts as Pending Review; never publishes.
- * Version: 3.3.0
+ * Version: 3.3.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Site Admin
@@ -1087,7 +1087,12 @@ class SMD_Markdown_Importer {
         $text = $this->block('paragraph', [], '<p><em>' . esc_html($also['label']) . '</em><br><strong><a href="' . $url . '">' . $this->inline_format($also['title']) . '</a></strong></p>');
         if (!$id) return $this->group('also-read', [$text]);
         $src = wp_get_attachment_image_url($id, 'thumbnail');
-        $alt = (string) get_post_meta($id, '_wp_attachment_image_alt', true);
+        // the line's own image keeps its alt (or the linked title) on its attachment, as image lines do; a
+        // borrowed featured image keeps its own alt, falling back to the linked title, so no thumbnail is alt-less
+        $alt = $also['img'] !== '' ? sanitize_text_field($also['alt'] !== '' ? $also['alt'] : $also['title']) : '';
+        if ($alt !== '') update_post_meta($id, '_wp_attachment_image_alt', $alt);
+        else $alt = (string) get_post_meta($id, '_wp_attachment_image_alt', true);
+        if ($alt === '') $alt = sanitize_text_field($also['title']);
         $thumb = $this->block('image', ['id' => $id, 'sizeSlug' => 'thumbnail', 'linkDestination' => 'custom'],
             '<figure class="wp-block-image size-thumbnail"><a href="' . $url . '"><img src="' . esc_url($src) . '" alt="' . esc_attr($alt) . '" class="wp-image-' . $id . '"/></a></figure>');
         $columns = $this->block('columns', ['verticalAlignment' => 'center', 'isStackedOnMobile' => false],
