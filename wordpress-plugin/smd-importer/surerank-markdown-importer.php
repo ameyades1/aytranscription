@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Markdown Blog Importer
  * Description: Import Markdown blog posts with front matter, formatting, images, taxonomy and SEO metadata (written to SureRank, Yoast SEO, Rank Math or All in One SEO, whichever is active), one language or two at a time, linked as translations with Polylang. Creates posts as Pending Review; never publishes.
- * Version: 3.3.1
+ * Version: 3.3.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Site Admin
@@ -967,7 +967,7 @@ class SMD_Markdown_Importer {
                 $list = null; $items = [];
             }
             if ($quote) {
-                $add($this->block('quote', [], '<blockquote class="wp-block-quote">' . $this->block('paragraph', [], '<p>' . $this->join_lines($quote) . '</p>') . '</blockquote>'));
+                $add($this->block('quote', [], '<blockquote class="wp-block-quote">' . $this->block('paragraph', [], '<p>' . $this->join_lines($quote, true) . '</p>') . '</blockquote>'));
                 $quote = [];
             }
         };
@@ -1038,11 +1038,15 @@ class SMD_Markdown_Importer {
         return $this->block('group', $attrs, $html);
     }
 
-    /** Joins a paragraph's or quote's source lines; a line ending in two spaces or a backslash keeps its line break. */
-    private function join_lines($lines) {
+    /**
+     * Joins a paragraph's or quote's source lines; a line ending in two spaces or a backslash keeps its line break.
+     * With $keep_breaks (quotes: scripture verses), every line keeps it, so a verse's lines, its meaning and its
+     * source stay on lines of their own, as on the GitHub pages.
+     */
+    private function join_lines($lines, $keep_breaks = false) {
         $html = '';
         foreach ($lines as $i => $line) {
-            $break = (bool) preg_match('/(  |\\\\)$/', $line);
+            $break = $keep_breaks || (bool) preg_match('/(  |\\\\)$/', $line);
             $html .= $this->inline_format(trim(rtrim($line, " \\\\")));
             if ($i < count($lines) - 1) $html .= $break ? '<br>' : ' ';
         }

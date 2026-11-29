@@ -1,4 +1,4 @@
-MARKDOWN BLOG IMPORTER — VERSION 3.3.1
+MARKDOWN BLOG IMPORTER — VERSION 3.3.2
 
 WHAT IT DOES
 - Adds Tools > Markdown Blog Importer in WordPress admin.
