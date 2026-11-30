@@ -1,0 +1,99 @@
+/* ==========================================================================
+   GitHub blog post style for WordPress (Astra), single posts only
+   --------------------------------------------------------------------------
+   Paste BELOW the existing Additional CSS (Appearance > Customize >
+   Additional CSS); remove nothing above it. See wordpress_publication_plan.md,
+   "Site look", step 11.
+
+   The look of tools/template/blog.css (the GitHub pages), rewritten for the
+   HTML WordPress and the Markdown importer produce. Every rule starts with
+   .single, so pages (the home page, Authors and other designed pages),
+   archives, the header and the footer are not touched.
+
+   Colours are written out, not taken from the Astra palette, so posts look
+   the same whether or not the palette is changed in step 8.
+   Fonts: Noto Serif Devanagari is loaded by Astra once it is the headings
+   font (step 9); until then the text falls back to Georgia.
+   Diagrams are styled by the importer itself and are not repeated here.
+   ========================================================================== */
+
+/* ---- Title, meta and featured image ---- */
+.single header.entry-header:not(.related-entry-header) .entry-title { /* outranks Astra's own title rule */
+  font-family: 'Noto Serif Devanagari', 'Noto Serif', Georgia, serif;
+  font-weight: 600; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.35; color: #3a2a1a;
+}
+.single .entry-meta, .single .entry-meta * { color: #6f6253; } /* Astra colours .entry-meta * */
+.single .entry-meta a:hover, .single .entry-meta a:hover * { color: #7a4a1c; }
+.single .post-thumb-img-content img { border-radius: 14px; box-shadow: 0 10px 30px rgba(46, 33, 24, .15); }
+
+/* ---- Article text ---- */
+.single .entry-content {
+  font-family: 'Noto Serif Devanagari', 'Noto Serif', Georgia, serif;
+  font-size: 1.3125rem; line-height: 1.85; color: #2b2520;
+}
+html:lang(en) .single .entry-content { font-size: 1.25rem; line-height: 1.7; }
+.single .entry-content p { margin: 0 0 1.25em; }
+.single .entry-content li { margin-bottom: .4rem; }
+.single .entry-content strong { font-weight: 600; color: #3a2a1a; }
+.single .entry-content em { font-style: normal; color: #7a4a1c; }
+.single .entry-content a { color: #7a4a1c; text-decoration: underline; text-decoration-color: #c0975a; text-underline-offset: .2em; }
+.single .entry-content a:hover { color: #6b3d22; }
+
+/* ---- Section headings ---- */
+.single .entry-content h2 {
+  font-family: 'Noto Serif Devanagari', 'Noto Serif', Georgia, serif; font-weight: 600;
+  font-size: 1.65rem; line-height: 1.45; color: #7a4a1c;
+  margin: 2.6rem 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid #e9dcc8;
+}
+.single .entry-content > h2:first-child { margin-top: 0; }
+.single .entry-content h3 {
+  font-family: 'Noto Serif Devanagari', 'Noto Serif', Georgia, serif; font-weight: 600;
+  font-size: 1.3rem; line-height: 1.5; color: #3a2a1a; margin: 2rem 0 .7rem;
+}
+
+/* ---- Scripture verses (every quote block in a post is a verse) ---- */
+.single .entry-content blockquote, .single .entry-content .wp-block-quote {
+  text-align: center; font-style: normal; color: #2b2520; font-size: 1.05em;
+  margin: 1.4rem 0; padding: 1.4rem; background: #fbf4e6;
+  border: none; border-top: 1px solid #e9dcc8; border-bottom: 1px solid #e9dcc8; border-radius: 0;
+}
+.single .entry-content blockquote p { margin: 0 0 .4rem; font-style: normal; }
+.single .entry-content blockquote p:last-child { margin: 0; }
+
+/* ---- Images and captions ---- */
+.single .entry-content .wp-block-image img { border-radius: 14px; }
+.single .entry-content figcaption {
+  margin-top: .6rem; text-align: center; font-size: .95rem; font-style: italic; color: #6f6253;
+}
+html:lang(hi) .single .entry-content figcaption { font-style: normal; } /* Devanagari has no true italic */
+
+/* ---- Key Takeaways box (the importer's .takeaways group) ---- */
+.single .entry-content .wp-block-group.takeaways {
+  background: #faf5ec; border: 1px solid #e9dcc8 !important; border-radius: 14px !important;
+  padding: 1.5rem !important; margin: 1rem 0 2rem;
+}
+.single .entry-content .takeaways h2 { margin-top: .2rem; padding-bottom: 0; border-bottom: none; }
+
+/* ---- Also read box (the importer's .also-read group) ---- */
+.single .entry-content .wp-block-group.also-read {
+  background: #fff; border: 1px solid #e9dcc8; border-radius: 12px; padding: .75rem 1rem; margin: 1.6rem 0;
+}
+.single .entry-content .also-read p { margin: 0; font-size: 1.05rem; line-height: 1.45; }
+.single .entry-content .also-read em {
+  display: block; font-family: 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6f6253;
+  margin-bottom: .35rem;
+}
+.single .entry-content .also-read a { color: #7a4a1c; text-decoration: none; }
+.single .entry-content .also-read a:hover { text-decoration: underline; }
+.single .entry-content .also-read img { border-radius: 8px; }
+
+/* ---- English / हिन्दी switch (the importer's) ---- */
+.single .smd-lang-switch {
+  border: 1px solid #e9dcc8; border-radius: 999px; background: #faf5ec;
+  font-family: 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+.single .smd-lang-switch a { color: #6f6253; }
+.single .smd-lang-switch .smd-lang-current {
+  background: #fff; color: #6b3d22; border-radius: 999px; box-shadow: 0 1px 2px rgba(46, 33, 24, .15);
+}

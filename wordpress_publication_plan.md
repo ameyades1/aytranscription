@@ -460,11 +460,18 @@ Part B, so they need no export of their own; the full backup covers them.
    Fonts locally", turn it on.
 10. **Buttons.** Customize > Global > Buttons: border radius 999 (pill). Decide whether to keep
     today's uppercase, letter-spaced button text.
-11. **Post styling.** Customize > Additional CSS: paste the GitHub post rules below the
-    existing CSS, removing nothing. They are taken from `tools/template/blog.css` and apply to
-    single posts only (`.single`), so designed pages keep their layout: serif article text at the
-    GitHub sizes, brown section headings with a thin rule, verses, Key Takeaways, Also read,
-    captions, rounded images, the language switch.
+11. **Post styling.** Customize > Additional CSS: paste the whole of
+    `wordpress-plugin/github-post-style.css` below the existing CSS, removing nothing. It is the
+    look of `tools/template/blog.css` rewritten for the HTML WordPress produces (a direct copy
+    would match almost nothing: `blog.css` styles the GitHub pages' own markup, such as
+    `.article`, `blockquote.verse` and `ol.takeaways`, and their header, table of contents and
+    footer). Every rule starts with `.single`, so only single posts change and designed pages keep
+    their layout: post title and meta, serif article text at the GitHub sizes, brown section
+    headings with a thin rule, verses, Key Takeaways, Also read, captions, rounded images, the
+    language switch. Its colours are written out, so posts look the same whether or not step 8
+    changes the palette. Diagrams are styled by the importer and are not in this file. Tested on
+    the local site (Hindi post with verse, headings and Key Takeaways); two Astra rules needed
+    more specific selectors (post title, meta links), which the file already has.
 12. **Publish** in the Customizer.
 13. **Purge caches:** the host's cache (hosting panel) and Cloudflare (Caching > Configuration >
     Purge Everything). Pages are cached for 31 days, so without this visitors keep the old look.
