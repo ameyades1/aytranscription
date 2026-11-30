@@ -407,6 +407,109 @@ existing talks), so they can be published one at a time.
 | 10 | **Sitemap and Search Console** | The sitemap updates itself; submit it once and watch the Pages report (see "After publishing a wave") |
 | 11 | **New category pages** with only a few posts | Fine to start; add a short description to each category |
 
+## Site look: save the current theme, then add the GitHub blog style
+
+Done by hand in WordPress, with no style plugin: first on staging, checked, then repeated on
+live. No theme file is edited; the look lives in the database. The AY Site Style plugin is not
+used on live: it styles every page's content, and the live home page and other designed pages
+(DesignSetGo, Spectra, Elementor) sit inside that content.
+
+### Part A: save the current look (on live, before anything else)
+
+1. **Full backup.** Hosting panel: a full backup of live (files and database). Note its date.
+   This undoes anything, including what the steps below do not cover.
+2. **Refresh staging from live,** so staging matches live exactly.
+3. **Astra and Customizer settings.** Install the free plugin "Customizer Export/Import" (by
+   the Beaver Builder team). Appearance > Customize > Export/Import > Export, and keep the
+   `.dat` file: Astra's settings, the palette, fonts, buttons, header and footer builder, logo,
+   and the Additional CSS.
+4. **Additional CSS as text.** Appearance > Customize > Additional CSS: select all, copy into
+   `additional-css-<date>.css`. It is also in the `.dat`, but a plain copy is easy to read and
+   paste back.
+5. **Elementor site settings.** Elementor > Tools > Import/Export Kit > Export, with only
+   "Site Settings" ticked (global colours, fonts, theme style). Keep the `.zip`.
+6. **Before screenshots,** desktop and phone: home page, Authors page, an English post, a Hindi
+   post, a category page, the footer, an open dropdown menu.
+7. Keep items 3 to 6 together, for example in `site-look-original-<date>/`, outside WordPress.
+
+DesignSetGo, Spectra and WordPress's global styles (fonts Inter and Cardo) are not changed in
+Part B, so they need no export of their own; the full backup covers them.
+
+### Part B: add the GitHub style (on staging)
+
+8. **Colours.** Customize > Global > Colors > Global Palette. This site uses Astra's older
+   colour order, so set each colour by its label, not its position:
+
+   | Label | Colour | Used for |
+   |---|---|---|
+   | Brand | `#7A4A1C` | links, buttons, accents |
+   | Alternate Brand | `#6B3D22` | hover |
+   | Headings | `#3A2A1A` | headings |
+   | Text | `#2B2520` | body text |
+   | Primary Background | `#FFFDF9` | page and content background |
+   | Secondary Background | `#FAF5EC` | boxes, panels |
+   | Subtle Background | `#E9DCC8` | borders, rules |
+   | Alternate Background | `#2E2118` | dark areas |
+   | Other Supporting | `#6F6253` | muted text |
+
+   This turns the orange buttons brown across the whole site, designed pages included. If
+   designed pages should stay orange, leave the palette as it is and put the colours only in the
+   post CSS of step 11.
+9. **Fonts.** Customize > Global > Typography: body Noto Sans 400; headings Noto Serif
+   Devanagari 600 (covers Hindi and English). If Customize > Performance shows "Load Google
+   Fonts locally", turn it on.
+10. **Buttons.** Customize > Global > Buttons: border radius 999 (pill). Decide whether to keep
+    today's uppercase, letter-spaced button text.
+11. **Post styling.** Customize > Additional CSS: paste the GitHub post rules below the
+    existing CSS, removing nothing. They are taken from `tools/template/blog.css` and apply to
+    single posts only (`.single`), so designed pages keep their layout: serif article text at the
+    GitHub sizes, brown section headings with a thin rule, verses, Key Takeaways, Also read,
+    captions, rounded images, the language switch.
+12. **Publish** in the Customizer.
+13. **Purge caches:** the host's cache (hosting panel) and Cloudflare (Caching > Configuration >
+    Purge Everything). Pages are cached for 31 days, so without this visitors keep the old look.
+
+### Part C: check on staging, then go live
+
+14. Take the same screenshots as step 6 and compare: on the home and Authors pages only colours
+    and fonts should change, not layout; check footer contrast (dark icons, subscribe box),
+    dropdown menus, Hindi headings and text, phone width.
+15. Fix anything on staging, usually a line of the Additional CSS.
+16. On live: repeat Part A (a fresh backup and exports, since live may have changed), then
+    import the finished Customizer `.dat` from staging, or repeat steps 8 to 12 by hand. Do not
+    push staging to live: that also overwrites posts published since staging was refreshed.
+17. Purge both caches on live and spot-check the same pages.
+
+### Undoing it at any point
+
+Undo the styling with the saved files, smallest step first, and keep the full backup for when
+those do not bring the old look back. Before undoing on live, try the same undo on staging.
+
+1. **Save the current state first.** Even when undoing, export the Customizer (`.dat`) and copy
+   the Additional CSS as they are now, named `site-look-github-<date>`. Then the GitHub look can
+   be brought back later without redoing Part B.
+2. **Restore the Customizer settings.** Appearance > Customize > Export/Import > Import, choose
+   the original `.dat` from step 3, leave "Download and import image files?" unticked (the logo
+   and images are already on the site), and click Import. The Customizer reloads with the old
+   palette, fonts, buttons, header and footer, and Additional CSS. Click Publish if it shows
+   unsaved changes.
+3. **Check the Additional CSS.** Open Customize > Additional CSS and compare it with
+   `additional-css-<date>.css`. If anything differs (the GitHub post rules are still there, or
+   lines are missing), select all, paste the saved file, and Publish.
+4. **Restore Elementor, only if its settings were changed.** Part B does not touch Elementor,
+   so normally skip this. If they were changed: Elementor > Tools > Import/Export Kit > Import,
+   choose the `.zip` from step 5, import only "Site Settings". Then Elementor > Tools > General >
+   Regenerate Files & Data, so its CSS files are rebuilt.
+5. **Purge both caches,** host and Cloudflare, as in step 13. Until then, visitors may still see
+   the GitHub look, and a logged-out browser may too.
+6. **Check against the before screenshots** of step 6, in a private window: the same pages,
+   desktop and phone. Fonts are the quickest tell (Plus Jakarta Sans body, Crimson Text
+   headings), then the orange buttons.
+7. **If it still does not match,** restore the full backup from step 1, on staging first. This
+   rolls back the whole site to that date, including posts published since, so note any posts
+   published after the backup and upload them again afterwards, as in "Uploading a wave". Purge
+   both caches again.
+
 ## Open questions
 
 - What are the upload limits on staging and live (Tools > Site Health > Info > Server), and can
