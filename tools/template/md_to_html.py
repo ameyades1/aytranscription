@@ -28,9 +28,9 @@ def convert(lines):
             if ':' in title:
                 label, name = title.split(':', 1)
                 out.append(f'<header><div class="label">{inline(label)}</div>'
-                           f'<h1>{inline(name.strip())}</h1><div class="orn">❖</div></header>')
+                           f'<h1>{inline(name.strip())}</h1></header>')
             else:
-                out.append(f'<header><h1>{inline(title)}</h1><div class="orn">❖</div></header>')
+                out.append(f'<header><h1>{inline(title)}</h1></header>')
         elif line.startswith('## '):
             out.append(f'<h2>{inline(line[3:])}</h2>')
         elif line.startswith('### '):
