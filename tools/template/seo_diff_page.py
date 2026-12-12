@@ -465,7 +465,6 @@ def main():
   <nav class="crumbs" aria-label="Breadcrumb"><a href="https://antaryogfoundation.in">Home</a> › <a href="../index.html">Blog</a> › Compare</nav>
   <div class="label">The Wisdom Library</div>
   <h1>Original vs SEO-Optimized</h1>
-  <div class="orn">❖</div>
   <p class="sub">Compare the original text of each of {len(talks)} blogs with its SEO-optimized version. Removed words are marked in red, added words in green, with the SEO details and the reason for each change.</p>
 </div></section>
 

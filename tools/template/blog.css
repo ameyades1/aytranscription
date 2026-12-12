@@ -52,7 +52,6 @@ img { max-width: 100%; display: block; }
 .hero .label { margin-top: 1.4rem; font-family: var(--serif); color: var(--accent); font-size: 1rem; }
 .hero h1 { font-weight: 600; font-family: var(--serif); font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.35; color: var(--ink-strong);
            margin: .4rem auto .6rem; max-width: 46rem; }
-.hero .orn { color: var(--gold); }
 .byline { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1.4rem; flex-wrap: wrap; }
 .byline img { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 2px solid #fff;
               box-shadow: 0 0 0 1px var(--gold); }

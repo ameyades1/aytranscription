@@ -182,7 +182,6 @@ def main():
   <nav class="crumbs" aria-label="Breadcrumb"><a href="https://antaryogfoundation.in">Home</a> › <a href="../index.html">Blog</a> › SEO-optimized</nav>
   <div class="label">The Wisdom Library</div>
   <h1>{H1}</h1>
-  <div class="orn">❖</div>
   <p class="sub">{len(talks)} blog{"s" if len(talks) != 1 else ""} based on the discourses of {TEXT['en']['author']}, written and optimized for search, as they will appear on the website.</p>
 </div></section>
 

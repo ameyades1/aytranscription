@@ -282,7 +282,6 @@ def main():
   <div class="crumbs"><a href="{SITE['home']}">Home</a> › <a href="index.html">Blog</a></div>
   <div class="label">{both({l: UI[l]['label'] for l in UI})}</div>
   <h1>{both({l: UI[l]['h1'] for l in UI})}</h1>
-  <div class="orn">❖</div>
   <p class="sub">{both({l: UI[l]['sub'].format(n=n[l], author=author[l]) for l in UI})}</p>
   {seo_link}
 </div></section>

@@ -400,7 +400,6 @@ def build_lang(path, out_dir, video, other_lang, orig_heads=None):
   <div class="crumbs"><a href="{SITE['home']}">Home</a> › <a href="{BLOG}">Blog</a></div>
   {f'<div class="label">{esc(label)}</div>' if label else ''}
   <h1>{esc(title)}</h1>
-  <div class="orn">❖</div>
   <div class="byline"><img src="assets/acharya-ji.jpg" alt="{esc(T['author'])}">
     <div class="who"><strong>{T['author']}</strong><span>{T['meta'].format(m=minutes)}</span></div></div>
   <div class="actions">{''.join(actions)}</div>
