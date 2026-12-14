@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Node dependency of build_docx.js (Word copy of a book)",
+  "dependencies": { "docx": "^9.16.2" }
+}

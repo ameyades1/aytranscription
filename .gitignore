@@ -10,3 +10,6 @@ __pycache__/
 # Local only: voice-clone dub experiments and copyrighted reference scans
 output/dub_mwogeViWzC0/
 references/
+
+tools/book/node_modules/
+tools/book/package-lock.json
